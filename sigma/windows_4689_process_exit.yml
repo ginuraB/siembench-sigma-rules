@@ -1,0 +1,31 @@
+title: Security Agent Process Exited
+id: e95ff1b4-3378-4e16-bf6b-5962ccfd4a1b
+status: experimental
+description: A Defender, Defender for Endpoint, Sysmon, CrowdStrike, SentinelOne or Carbon Black process exited. Attackers stop security agents before running ransomware or credential tools.
+references:
+    - 'https://siembench.com/event-ids/4689'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1685
+    - attack.t1489
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4689
+    agent:
+        ProcessName|endswith:
+            - '\MsMpEng.exe'
+            - '\MsSense.exe'
+            - '\Sysmon.exe'
+            - '\Sysmon64.exe'
+            - '\SentinelAgent.exe'
+            - '\cb.exe'
+    falcon:
+        ProcessName|contains: csfalcon
+    condition: selection and (agent or falcon)
+falsepositives:
+    - Agent updates and shutdowns. Alert on two or more agents exiting on one host within five minutes, and check for a reboot (System 1074 or 6006).
+level: medium

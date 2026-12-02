@@ -1,0 +1,31 @@
+title: Kerberos Pre-Authentication Disabled or Reversible Encryption Enabled
+id: 7d7262c1-be9e-4d74-8044-48f6603b9ebd
+status: experimental
+description: 'A user account change turned on "Do not require Kerberos preauthentication" (0x10000), making the account AS-REP roastable, or "Store password using reversible encryption" (0x800). The regular expressions compare the bit in NewUacValue and OldUacValue.'
+references:
+    - 'https://siembench.com/event-ids/4738'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1098
+    - attack.t1558.004
+    - attack.t1134.005
+    - attack.t1556.005
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4738
+    preauth_now_off:
+        NewUacValue|re: '^0x[0-9A-Fa-f]*[13579BDFbdf][0-9A-Fa-f]{4}$'
+    preauth_was_on:
+        OldUacValue|re: '^0x([0-9A-Fa-f]*[02468ACEace][0-9A-Fa-f]{4}|[0-9A-Fa-f]{1,4})$'
+    reversible_now_on:
+        NewUacValue|re: '^0x[0-9A-Fa-f]*[89A-Fa-f][0-9A-Fa-f]{2}$'
+    reversible_was_off:
+        OldUacValue|re: '^0x([0-9A-Fa-f]*[0-7][0-9A-Fa-f]{2}|[0-9A-Fa-f]{1,2})$'
+    condition: selection and ((preauth_now_off and preauth_was_on) or (reversible_now_on and reversible_was_off))
+falsepositives:
+    - Legacy applications that genuinely need one of these settings. Each change should be documented, and the account given a long random password.
+level: high

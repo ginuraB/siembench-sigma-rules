@@ -1,0 +1,29 @@
+title: Firewall Rule Added for Remote Access or a Port
+id: a0155c68-0fd9-48e4-b244-1cc205a948c8
+status: experimental
+description: A Windows Firewall rule was added whose name mentions RDP, WinRM, PsExec, SSH, VNC or a port, as attackers do to open remote access or a listener.
+references:
+    - 'https://siembench.com/event-ids/4946'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1686.003
+    - attack.t1021.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4946
+        RuleName|contains:
+            - rdp
+            - remote desktop
+            - winrm
+            - psexec
+            - ssh
+            - vnc
+            - port
+    condition: selection
+falsepositives:
+    - Group Policy and software installers. Rules that appear on only one or two hosts are the ones to review.
+level: medium

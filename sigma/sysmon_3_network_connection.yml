@@ -1,0 +1,43 @@
+title: Script Host or LOLBin Network Connection to a Public Address
+id: e917abc5-73be-40ea-8ac1-a2bf2965bba7
+status: experimental
+description: Sysmon recorded an outbound connection to a public address from rundll32, regsvr32, mshta, MSBuild, InstallUtil, dllhost, notepad, PowerShell or a script host, processes that rarely need the internet.
+references:
+    - 'https://siembench.com/event-ids/sysmon-3'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1071.001
+    - attack.t1571
+    - attack.t1021.006
+    - attack.t1105
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 3
+        Initiated: 'true'
+        Image|endswith:
+            - '\rundll32.exe'
+            - '\regsvr32.exe'
+            - '\mshta.exe'
+            - '\msbuild.exe'
+            - '\installutil.exe'
+            - '\dllhost.exe'
+            - '\notepad.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\wscript.exe'
+            - '\cscript.exe'
+    filter_private:
+        DestinationIp|cidr:
+            - '10.0.0.0/8'
+            - '172.16.0.0/12'
+            - '192.168.0.0/16'
+            - '127.0.0.0/8'
+            - '169.254.0.0/16'
+    condition: selection and not filter_private
+falsepositives:
+    - PowerShell downloading modules and dllhost hosting COM objects that reach cloud services. The page queries look for regular beaconing (ten or more connections with low jitter), which needs a SIEM.
+level: medium

@@ -1,0 +1,26 @@
+title: Administrative Share Accessed
+id: 2fc7071f-4713-434e-82ee-4dfa6a613875
+status: experimental
+description: 'A network logon accessed ADMIN$ or C$, the shares remote execution tools use to copy their payloads. One account reaching three or more hosts in ten minutes is lateral movement.'
+references:
+    - 'https://siembench.com/event-ids/5140'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1021.002
+    - attack.t1135
+    - attack.t1570
+    - attack.t1039
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 5140
+        ShareName|endswith:
+            - '\ADMIN$'
+            - '\C$'
+    condition: selection
+falsepositives:
+    - Software deployment, backup and vulnerability scanners. Allowlist their accounts and sources, then alert per account on three or more hosts in ten minutes.
+level: low

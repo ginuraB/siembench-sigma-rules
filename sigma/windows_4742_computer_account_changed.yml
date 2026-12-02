@@ -1,0 +1,30 @@
+title: Computer Account Changed Anonymously or by Another Account
+id: 53641aca-bfd2-46e3-9668-6fcf3d356310
+status: experimental
+description: A computer account was changed by ANONYMOUS LOGON, as Zerologon does, or another account changed its SPNs, delegation or DNS host name, as resource-based delegation and certificate abuse do.
+references:
+    - 'https://siembench.com/event-ids/4742'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1098
+    - attack.t1207
+    - attack.t1558.003
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4742
+    anonymous:
+        SubjectUserName: ANONYMOUS LOGON
+    unchanged:
+        ServicePrincipalNames: '-'
+        AllowedToDelegateTo: '-'
+        DnsHostName: '-'
+    same_account:
+        TargetUserName|fieldref: SubjectUserName
+    condition: selection and not same_account and (anonymous or not unchanged)
+falsepositives:
+    - Administrators and deployment tools that set SPNs or delegation, and domain join by a delegated account. Allowlist those accounts in SubjectUserName.
+level: high

@@ -1,0 +1,24 @@
+title: User Account Enabled by a User
+id: c372f234-ecae-4cf5-afeb-cfae1891c952
+status: experimental
+description: A user account was enabled by another user account. Re-enabling a dormant or leaver account gives an attacker credentials nobody watches.
+references:
+    - 'https://siembench.com/event-ids/4722'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1098
+    - attack.t1078.002
+    - attack.t1078.003
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4722
+    filter_machine:
+        SubjectUserName|endswith: '$'
+    condition: selection and not filter_machine
+falsepositives:
+    - 'Returning staff and helpdesk work. Every new account also logs 4722 right after 4720; alert on accounts enabled without a 4720 for the same TargetSid in the previous ten minutes.'
+level: low

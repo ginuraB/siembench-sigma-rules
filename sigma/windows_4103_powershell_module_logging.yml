@@ -1,0 +1,32 @@
+title: PowerShell Module Logging of Download, Defender Tampering or Remoting Cmdlets
+id: 30794932-ba7f-48a3-a83e-7f3ce4e9b1d3
+status: experimental
+description: Module logging recorded a cmdlet used for downloads, Defender exclusions, Active Directory enumeration or remoting. Each is common in attacks and worth reviewing with its parameters.
+references:
+    - 'https://siembench.com/event-ids/4103'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1059.001
+    - attack.t1027.010
+    - attack.t1087.002
+logsource:
+    product: windows
+    service: powershell
+detection:
+    selection:
+        EventID: 4103
+        Payload|contains:
+            - CommandInvocation(Invoke-WebRequest)
+            - CommandInvocation(Invoke-RestMethod)
+            - CommandInvocation(Start-BitsTransfer)
+            - CommandInvocation(Set-MpPreference)
+            - CommandInvocation(Add-MpPreference)
+            - CommandInvocation(Get-ADUser)
+            - CommandInvocation(Get-ADComputer)
+            - CommandInvocation(Invoke-Command)
+            - CommandInvocation(Enter-PSSession)
+    condition: selection
+falsepositives:
+    - 'Administration scripts and software deployment. Allowlist known scripts by host and user after a baseline; Set-MpPreference and Add-MpPreference from unexpected users deserve review.'
+level: medium

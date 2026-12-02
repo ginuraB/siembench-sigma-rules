@@ -1,0 +1,25 @@
+title: Audit Policy Success or Failure Auditing Removed
+id: 8c746f24-deef-4734-acf8-bfa3bb423153
+status: experimental
+description: 'A user account removed success (%%8448) or failure (%%8450) auditing from an audit subcategory, which silences the events that would record the next steps of an attack.'
+references:
+    - 'https://siembench.com/event-ids/4719'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1685.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4719
+        AuditPolicyChanges|contains:
+            - '%%8448'
+            - '%%8450'
+    filter_machine:
+        SubjectUserName|endswith: '$'
+    condition: selection and not filter_machine
+falsepositives:
+    - Planned audit policy changes. Changes applied by Group Policy are made by the computer account and are excluded.
+level: high

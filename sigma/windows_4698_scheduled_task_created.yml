@@ -1,0 +1,31 @@
+title: Scheduled Task Created With a Script Host or User-Writable Path
+id: eb2ebe10-0168-41b4-a3db-fc96b277a445
+status: experimental
+description: A scheduled task was created that runs PowerShell, mshta, rundll32, regsvr32 or a script host, or a program in a user profile, Temp or ProgramData, a common persistence technique.
+references:
+    - 'https://siembench.com/event-ids/4698'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1053.005
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4698
+        TaskContent|contains:
+            - powershell
+            - pwsh
+            - mshta
+            - rundll32
+            - regsvr32
+            - wscript
+            - cscript
+            - '\Users\'
+            - '\Temp\'
+            - '\ProgramData\'
+    condition: selection
+falsepositives:
+    - Software updaters and management agents that register tasks under ProgramData or user profiles. Allowlist by TaskName.
+level: medium

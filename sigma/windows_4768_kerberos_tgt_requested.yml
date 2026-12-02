@@ -1,0 +1,27 @@
+title: Kerberos TGT Issued Without Pre-Authentication (AS-REP Roasting)
+id: fa0f2fe9-c1b3-4545-af73-949b5ec92d16
+status: experimental
+description: A domain controller issued a TGT to a user account with PreAuthType 0, so part of the response is encrypted with the password hash and can be cracked offline.
+references:
+    - 'https://siembench.com/event-ids/4768'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1558.004
+    - attack.t1110.003
+    - attack.t1649
+    - attack.t1087.002
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4768
+        Status: '0x0'
+        PreAuthType: 0
+    filter_machine:
+        TargetUserName|endswith: '$'
+    condition: selection and not filter_machine
+falsepositives:
+    - Accounts deliberately set not to require pre-authentication for old Kerberos clients. Review the list and remove the setting where possible.
+level: high

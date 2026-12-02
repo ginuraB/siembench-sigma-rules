@@ -1,0 +1,57 @@
+title: Web Shell, Startup Folder or Office-Dropped Executable File Created
+id: 5da82722-ae93-4902-8845-0eb2bc9205be
+status: experimental
+description: A web server process wrote a script page (web shell), a file was created in a Startup folder (persistence), or an Office application wrote an executable or script (malicious document).
+references:
+    - 'https://siembench.com/event-ids/sysmon-11'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1105
+    - attack.t1547.001
+    - attack.t1505.003
+    - attack.t1003.001
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 11
+    webshell_writer:
+        Image|endswith:
+            - '\w3wp.exe'
+            - '\httpd.exe'
+            - '\nginx.exe'
+            - '\php-cgi.exe'
+            - '\tomcat.exe'
+            - '\tomcat9.exe'
+            - '\java.exe'
+    webshell_file:
+        TargetFilename|endswith:
+            - '.asp'
+            - '.aspx'
+            - '.ashx'
+            - '.jsp'
+            - '.php'
+    startup:
+        TargetFilename|contains: '\Start Menu\Programs\Startup\'
+    office_writer:
+        Image|endswith:
+            - '\winword.exe'
+            - '\excel.exe'
+            - '\powerpnt.exe'
+            - '\outlook.exe'
+    office_file:
+        TargetFilename|endswith:
+            - '.exe'
+            - '.dll'
+            - '.ps1'
+            - '.vbs'
+            - '.js'
+            - '.hta'
+            - '.lnk'
+            - '.bat'
+    condition: selection and ((webshell_writer and webshell_file) or startup or (office_writer and office_file))
+falsepositives:
+    - Web application deployments by the server process, installers adding Startup shortcuts, and Office saving attachments as links. Allowlist by TargetFilename.
+level: high

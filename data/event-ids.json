@@ -1,0 +1,1939 @@
+{
+  "source": "https://siembench.com/event-ids",
+  "generated": "2026-12-02",
+  "count": 50,
+  "items": [
+    {
+      "id": 104,
+      "slug": "104",
+      "label": "Event ID 104",
+      "title": "An event log file was cleared",
+      "name": "Event Log Cleared (System)",
+      "source": "System",
+      "channel": "System",
+      "category": "Defense Evasion",
+      "priority": "Critical",
+      "noise": "Rare",
+      "attack": [
+        {
+          "id": "T1685.005",
+          "name": "Disable or Modify Tools: Clear Windows Event Logs",
+          "tag": "attack.t1685.005",
+          "url": "https://attack.mitre.org/techniques/T1685/005/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/104",
+      "sigma": {
+        "id": "e527d413-8dbd-48ba-bb1e-2d6746226b13",
+        "title": "Windows Event Log Cleared",
+        "level": "high",
+        "file": "sigma/windows_104_event_log_cleared_system.yml"
+      }
+    },
+    {
+      "id": 1102,
+      "slug": "1102",
+      "label": "Event ID 1102",
+      "title": "The audit log was cleared",
+      "name": "Security Log Cleared",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Defense Evasion",
+      "priority": "Critical",
+      "noise": "Rare",
+      "attack": [
+        {
+          "id": "T1685.005",
+          "name": "Disable or Modify Tools: Clear Windows Event Logs",
+          "tag": "attack.t1685.005",
+          "url": "https://attack.mitre.org/techniques/T1685/005/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/1102",
+      "sigma": {
+        "id": "aa9d22dc-6d30-45e1-9066-fb1df8121a0e",
+        "title": "Security Event Log Cleared",
+        "level": "high",
+        "file": "sigma/windows_1102_security_log_cleared.yml"
+      }
+    },
+    {
+      "id": 1116,
+      "slug": "1116",
+      "label": "Event ID 1116",
+      "title": "The antimalware platform detected malware or other potentially unwanted software",
+      "name": "Defender Malware Detected",
+      "source": "Windows Defender",
+      "channel": "Microsoft-Windows-Windows Defender/Operational",
+      "category": "Process Execution",
+      "priority": "High",
+      "noise": "Low",
+      "attack": [
+        {
+          "id": "T1204.002",
+          "name": "User Execution: Malicious File",
+          "tag": "attack.t1204.002",
+          "url": "https://attack.mitre.org/techniques/T1204/002/"
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tag": "attack.t1105",
+          "url": "https://attack.mitre.org/techniques/T1105/"
+        },
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tag": "attack.t1059.001",
+          "url": "https://attack.mitre.org/techniques/T1059/001/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/1116",
+      "sigma": {
+        "id": "9716383d-0f66-463e-b21d-b3aea31ade7e",
+        "title": "Defender Detected a Hacktool, Behavior, AMSI or Network Share Threat",
+        "level": "high",
+        "file": "sigma/windows_1116_defender_malware_detected.yml"
+      }
+    },
+    {
+      "id": 4103,
+      "slug": "4103",
+      "label": "Event ID 4103",
+      "title": "PowerShell module logging: pipeline execution details",
+      "name": "PowerShell Module Logging",
+      "source": "PowerShell",
+      "channel": "Microsoft-Windows-PowerShell/Operational",
+      "category": "Process Execution",
+      "priority": "Medium",
+      "noise": "High",
+      "attack": [
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tag": "attack.t1059.001",
+          "url": "https://attack.mitre.org/techniques/T1059/001/"
+        },
+        {
+          "id": "T1027.010",
+          "name": "Obfuscated Files or Information: Command Obfuscation",
+          "tag": "attack.t1027.010",
+          "url": "https://attack.mitre.org/techniques/T1027/010/"
+        },
+        {
+          "id": "T1087.002",
+          "name": "Account Discovery: Domain Account",
+          "tag": "attack.t1087.002",
+          "url": "https://attack.mitre.org/techniques/T1087/002/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4103",
+      "sigma": {
+        "id": "30794932-ba7f-48a3-a83e-7f3ce4e9b1d3",
+        "title": "PowerShell Module Logging of Download, Defender Tampering or Remoting Cmdlets",
+        "level": "medium",
+        "file": "sigma/windows_4103_powershell_module_logging.yml"
+      }
+    },
+    {
+      "id": 4104,
+      "slug": "4104",
+      "label": "Event ID 4104",
+      "title": "PowerShell script block logging: creating Scriptblock text",
+      "name": "PowerShell Script Block Logging",
+      "source": "PowerShell",
+      "channel": "Microsoft-Windows-PowerShell/Operational",
+      "category": "Process Execution",
+      "priority": "High",
+      "noise": "High",
+      "attack": [
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tag": "attack.t1059.001",
+          "url": "https://attack.mitre.org/techniques/T1059/001/"
+        },
+        {
+          "id": "T1027.010",
+          "name": "Obfuscated Files or Information: Command Obfuscation",
+          "tag": "attack.t1027.010",
+          "url": "https://attack.mitre.org/techniques/T1027/010/"
+        },
+        {
+          "id": "T1140",
+          "name": "Deobfuscate/Decode Files or Information",
+          "tag": "attack.t1140",
+          "url": "https://attack.mitre.org/techniques/T1140/"
+        },
+        {
+          "id": "T1685",
+          "name": "Disable or Modify Tools",
+          "tag": "attack.t1685",
+          "url": "https://attack.mitre.org/techniques/T1685/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4104",
+      "sigma": {
+        "id": "ea5f99e5-4b3e-4a5a-a1f8-025a5ebd83e6",
+        "title": "PowerShell Script Block With AMSI Bypass, Shellcode or Download Cradle",
+        "level": "high",
+        "file": "sigma/windows_4104_powershell_script_block_logging.yml"
+      }
+    },
+    {
+      "id": 4624,
+      "slug": "4624",
+      "label": "Event ID 4624",
+      "title": "An account was successfully logged on",
+      "name": "Successful Logon",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Authentication",
+      "priority": "Medium",
+      "noise": "Very high",
+      "attack": [
+        {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "tag": "attack.t1078",
+          "url": "https://attack.mitre.org/techniques/T1078/"
+        },
+        {
+          "id": "T1550.002",
+          "name": "Use Alternate Authentication Material: Pass the Hash",
+          "tag": "attack.t1550.002",
+          "url": "https://attack.mitre.org/techniques/T1550/002/"
+        },
+        {
+          "id": "T1021.001",
+          "name": "Remote Services: Remote Desktop Protocol",
+          "tag": "attack.t1021.001",
+          "url": "https://attack.mitre.org/techniques/T1021/001/"
+        },
+        {
+          "id": "T1021.002",
+          "name": "Remote Services: SMB/Windows Admin Shares",
+          "tag": "attack.t1021.002",
+          "url": "https://attack.mitre.org/techniques/T1021/002/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4624",
+      "sigma": {
+        "id": "2af74879-1281-47c8-a83f-8fd39e32fa81",
+        "title": "Logon With New Credentials Through seclogo (Overpass the Hash)",
+        "level": "high",
+        "file": "sigma/windows_4624_successful_logon.yml"
+      }
+    },
+    {
+      "id": 4625,
+      "slug": "4625",
+      "label": "Event ID 4625",
+      "title": "An account failed to log on",
+      "name": "Failed Logon",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Authentication",
+      "priority": "Medium",
+      "noise": "High",
+      "attack": [
+        {
+          "id": "T1110.001",
+          "name": "Brute Force: Password Guessing",
+          "tag": "attack.t1110.001",
+          "url": "https://attack.mitre.org/techniques/T1110/001/"
+        },
+        {
+          "id": "T1110.003",
+          "name": "Brute Force: Password Spraying",
+          "tag": "attack.t1110.003",
+          "url": "https://attack.mitre.org/techniques/T1110/003/"
+        },
+        {
+          "id": "T1110.004",
+          "name": "Brute Force: Credential Stuffing",
+          "tag": "attack.t1110.004",
+          "url": "https://attack.mitre.org/techniques/T1110/004/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4625",
+      "sigma": {
+        "id": "e62c20b5-3f15-4536-bb7d-679f795621e0",
+        "title": "Failed Network or Remote Desktop Logon",
+        "level": "low",
+        "file": "sigma/windows_4625_failed_logon.yml"
+      }
+    },
+    {
+      "id": 4634,
+      "slug": "4634",
+      "label": "Event ID 4634",
+      "title": "An account was logged off",
+      "name": "Account Logoff",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Authentication",
+      "priority": "Low",
+      "noise": "Very high",
+      "attack": [
+        {
+          "id": "T1021.002",
+          "name": "Remote Services: SMB/Windows Admin Shares",
+          "tag": "attack.t1021.002",
+          "url": "https://attack.mitre.org/techniques/T1021/002/"
+        },
+        {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "tag": "attack.t1078",
+          "url": "https://attack.mitre.org/techniques/T1078/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4634",
+      "sigma": {
+        "id": "84cd1c51-9e28-47b4-b328-8b0f1ada4b06",
+        "title": "Network Logoff by a User Account",
+        "level": "informational",
+        "file": "sigma/windows_4634_account_logoff.yml"
+      }
+    },
+    {
+      "id": 4647,
+      "slug": "4647",
+      "label": "Event ID 4647",
+      "title": "User initiated logoff",
+      "name": "User-Initiated Logoff",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Authentication",
+      "priority": "Low",
+      "noise": "Medium",
+      "attack": [
+        {
+          "id": "T1021.001",
+          "name": "Remote Services: Remote Desktop Protocol",
+          "tag": "attack.t1021.001",
+          "url": "https://attack.mitre.org/techniques/T1021/001/"
+        },
+        {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "tag": "attack.t1078",
+          "url": "https://attack.mitre.org/techniques/T1078/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4647",
+      "sigma": {
+        "id": "29190237-467a-4bd2-81f6-e74f8c2231c2",
+        "title": "User-Initiated Logoff",
+        "level": "informational",
+        "file": "sigma/windows_4647_user_initiated_logoff.yml"
+      }
+    },
+    {
+      "id": 4648,
+      "slug": "4648",
+      "label": "Event ID 4648",
+      "title": "A logon was attempted using explicit credentials",
+      "name": "Explicit Credential Logon",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Lateral Movement",
+      "priority": "High",
+      "noise": "Medium",
+      "attack": [
+        {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "tag": "attack.t1078",
+          "url": "https://attack.mitre.org/techniques/T1078/"
+        },
+        {
+          "id": "T1021.002",
+          "name": "Remote Services: SMB/Windows Admin Shares",
+          "tag": "attack.t1021.002",
+          "url": "https://attack.mitre.org/techniques/T1021/002/"
+        },
+        {
+          "id": "T1134.002",
+          "name": "Access Token Manipulation: Create Process with Token",
+          "tag": "attack.t1134.002",
+          "url": "https://attack.mitre.org/techniques/T1134/002/"
+        },
+        {
+          "id": "T1550.002",
+          "name": "Use Alternate Authentication Material: Pass the Hash",
+          "tag": "attack.t1550.002",
+          "url": "https://attack.mitre.org/techniques/T1550/002/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4648",
+      "sigma": {
+        "id": "4a5ec448-872c-4897-8503-033706c59798",
+        "title": "Explicit Credentials Used for Another Account on a Remote Server",
+        "level": "medium",
+        "file": "sigma/windows_4648_explicit_credential_logon.yml"
+      }
+    },
+    {
+      "id": 4662,
+      "slug": "4662",
+      "label": "Event ID 4662",
+      "title": "An operation was performed on an object",
+      "name": "Directory Object Operation",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Privilege Escalation",
+      "priority": "High",
+      "noise": "Very high",
+      "attack": [
+        {
+          "id": "T1003.006",
+          "name": "OS Credential Dumping: DCSync",
+          "tag": "attack.t1003.006",
+          "url": "https://attack.mitre.org/techniques/T1003/006/"
+        },
+        {
+          "id": "T1207",
+          "name": "Rogue Domain Controller",
+          "tag": "attack.t1207",
+          "url": "https://attack.mitre.org/techniques/T1207/"
+        },
+        {
+          "id": "T1087.002",
+          "name": "Account Discovery: Domain Account",
+          "tag": "attack.t1087.002",
+          "url": "https://attack.mitre.org/techniques/T1087/002/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4662",
+      "sigma": {
+        "id": "ec030a96-e8ff-47d0-8939-0f194a471944",
+        "title": "Directory Replication Rights Used by a Non-Computer Account (DCSync)",
+        "level": "high",
+        "file": "sigma/windows_4662_directory_object_operation.yml"
+      }
+    },
+    {
+      "id": 4663,
+      "slug": "4663",
+      "label": "Event ID 4663",
+      "title": "An attempt was made to access an object",
+      "name": "Object Access Attempt",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Process Execution",
+      "priority": "Medium",
+      "noise": "Very high",
+      "attack": [
+        {
+          "id": "T1003.001",
+          "name": "OS Credential Dumping: LSASS Memory",
+          "tag": "attack.t1003.001",
+          "url": "https://attack.mitre.org/techniques/T1003/001/"
+        },
+        {
+          "id": "T1003.002",
+          "name": "OS Credential Dumping: Security Account Manager",
+          "tag": "attack.t1003.002",
+          "url": "https://attack.mitre.org/techniques/T1003/002/"
+        },
+        {
+          "id": "T1005",
+          "name": "Data from Local System",
+          "tag": "attack.t1005",
+          "url": "https://attack.mitre.org/techniques/T1005/"
+        },
+        {
+          "id": "T1486",
+          "name": "Data Encrypted for Impact",
+          "tag": "attack.t1486",
+          "url": "https://attack.mitre.org/techniques/T1486/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4663",
+      "sigma": {
+        "id": "6519b62f-2eec-4b22-8b06-4f088cb981b1",
+        "title": "LSASS Process Memory Read Through Object Access Auditing",
+        "level": "high",
+        "file": "sigma/windows_4663_object_access_attempt.yml"
+      }
+    },
+    {
+      "id": 4672,
+      "slug": "4672",
+      "label": "Event ID 4672",
+      "title": "Special privileges assigned to new logon",
+      "name": "Special Privileges Assigned",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Privilege Escalation",
+      "priority": "High",
+      "noise": "Very high",
+      "attack": [
+        {
+          "id": "T1078.002",
+          "name": "Valid Accounts: Domain Accounts",
+          "tag": "attack.t1078.002",
+          "url": "https://attack.mitre.org/techniques/T1078/002/"
+        },
+        {
+          "id": "T1078.003",
+          "name": "Valid Accounts: Local Accounts",
+          "tag": "attack.t1078.003",
+          "url": "https://attack.mitre.org/techniques/T1078/003/"
+        },
+        {
+          "id": "T1134.001",
+          "name": "Access Token Manipulation: Token Impersonation/Theft",
+          "tag": "attack.t1134.001",
+          "url": "https://attack.mitre.org/techniques/T1134/001/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4672",
+      "sigma": {
+        "id": "8d962ae7-5a4b-4389-b858-f96f7275bf1d",
+        "title": "Debug or Act-As-OS Privilege Assigned to a User Account",
+        "level": "medium",
+        "file": "sigma/windows_4672_special_privileges_assigned.yml"
+      }
+    },
+    {
+      "id": 4688,
+      "slug": "4688",
+      "label": "Event ID 4688",
+      "title": "A new process has been created",
+      "name": "Process Creation",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Process Execution",
+      "priority": "Medium",
+      "noise": "Very high",
+      "attack": [
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tag": "attack.t1059.001",
+          "url": "https://attack.mitre.org/techniques/T1059/001/"
+        },
+        {
+          "id": "T1059.003",
+          "name": "Command and Scripting Interpreter: Windows Command Shell",
+          "tag": "attack.t1059.003",
+          "url": "https://attack.mitre.org/techniques/T1059/003/"
+        },
+        {
+          "id": "T1218",
+          "name": "System Binary Proxy Execution",
+          "tag": "attack.t1218",
+          "url": "https://attack.mitre.org/techniques/T1218/"
+        },
+        {
+          "id": "T1047",
+          "name": "Windows Management Instrumentation",
+          "tag": "attack.t1047",
+          "url": "https://attack.mitre.org/techniques/T1047/"
+        },
+        {
+          "id": "T1204.002",
+          "name": "User Execution: Malicious File",
+          "tag": "attack.t1204.002",
+          "url": "https://attack.mitre.org/techniques/T1204/002/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4688",
+      "sigma": {
+        "id": "c221882e-758c-4c4a-9349-df56af95df07",
+        "title": "Shell or LOLBin Started by an Office Application or Server Process",
+        "level": "high",
+        "file": "sigma/windows_4688_process_creation.yml"
+      }
+    },
+    {
+      "id": 4689,
+      "slug": "4689",
+      "label": "Event ID 4689",
+      "title": "A process has exited",
+      "name": "Process Exit",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Process Execution",
+      "priority": "Low",
+      "noise": "Very high",
+      "attack": [
+        {
+          "id": "T1685",
+          "name": "Disable or Modify Tools",
+          "tag": "attack.t1685",
+          "url": "https://attack.mitre.org/techniques/T1685/"
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
+          "tag": "attack.t1489",
+          "url": "https://attack.mitre.org/techniques/T1489/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4689",
+      "sigma": {
+        "id": "e95ff1b4-3378-4e16-bf6b-5962ccfd4a1b",
+        "title": "Security Agent Process Exited",
+        "level": "medium",
+        "file": "sigma/windows_4689_process_exit.yml"
+      }
+    },
+    {
+      "id": 4697,
+      "slug": "4697",
+      "label": "Event ID 4697",
+      "title": "A service was installed in the system",
+      "name": "Service Installed (Security)",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Persistence",
+      "priority": "High",
+      "noise": "Low",
+      "attack": [
+        {
+          "id": "T1543.003",
+          "name": "Create or Modify System Process: Windows Service",
+          "tag": "attack.t1543.003",
+          "url": "https://attack.mitre.org/techniques/T1543/003/"
+        },
+        {
+          "id": "T1569.002",
+          "name": "System Services: Service Execution",
+          "tag": "attack.t1569.002",
+          "url": "https://attack.mitre.org/techniques/T1569/002/"
+        },
+        {
+          "id": "T1685",
+          "name": "Disable or Modify Tools",
+          "tag": "attack.t1685",
+          "url": "https://attack.mitre.org/techniques/T1685/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4697",
+      "sigma": {
+        "id": "438538e3-0704-4a02-8149-cd94addefe3f",
+        "title": "Service Installed With a Shell, Script or User-Writable Path",
+        "level": "high",
+        "file": "sigma/windows_4697_service_installed_security.yml"
+      }
+    },
+    {
+      "id": 4698,
+      "slug": "4698",
+      "label": "Event ID 4698",
+      "title": "A scheduled task was created",
+      "name": "Scheduled Task Created",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Persistence",
+      "priority": "High",
+      "noise": "Medium",
+      "attack": [
+        {
+          "id": "T1053.005",
+          "name": "Scheduled Task/Job: Scheduled Task",
+          "tag": "attack.t1053.005",
+          "url": "https://attack.mitre.org/techniques/T1053/005/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4698",
+      "sigma": {
+        "id": "eb2ebe10-0168-41b4-a3db-fc96b277a445",
+        "title": "Scheduled Task Created With a Script Host or User-Writable Path",
+        "level": "medium",
+        "file": "sigma/windows_4698_scheduled_task_created.yml"
+      }
+    },
+    {
+      "id": 4699,
+      "slug": "4699",
+      "label": "Event ID 4699",
+      "title": "A scheduled task was deleted",
+      "name": "Scheduled Task Deleted",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Persistence",
+      "priority": "Medium",
+      "noise": "Medium",
+      "attack": [
+        {
+          "id": "T1053.005",
+          "name": "Scheduled Task/Job: Scheduled Task",
+          "tag": "attack.t1053.005",
+          "url": "https://attack.mitre.org/techniques/T1053/005/"
+        },
+        {
+          "id": "T1070",
+          "name": "Indicator Removal",
+          "tag": "attack.t1070",
+          "url": "https://attack.mitre.org/techniques/T1070/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4699",
+      "sigma": {
+        "id": "1b631365-2d50-4df8-a909-c53fe2d29bab",
+        "title": "Scheduled Task Deleted Outside the Windows Task Folder",
+        "level": "low",
+        "file": "sigma/windows_4699_scheduled_task_deleted.yml"
+      }
+    },
+    {
+      "id": 4702,
+      "slug": "4702",
+      "label": "Event ID 4702",
+      "title": "A scheduled task was updated",
+      "name": "Scheduled Task Updated",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Persistence",
+      "priority": "Medium",
+      "noise": "High",
+      "attack": [
+        {
+          "id": "T1053.005",
+          "name": "Scheduled Task/Job: Scheduled Task",
+          "tag": "attack.t1053.005",
+          "url": "https://attack.mitre.org/techniques/T1053/005/"
+        },
+        {
+          "id": "T1036.005",
+          "name": "Masquerading: Match Legitimate Resource Name or Location",
+          "tag": "attack.t1036.005",
+          "url": "https://attack.mitre.org/techniques/T1036/005/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4702",
+      "sigma": {
+        "id": "bdc881a4-266a-4538-9604-9039fbee76b3",
+        "title": "Scheduled Task Updated to Run a Script Host or User-Writable Path",
+        "level": "medium",
+        "file": "sigma/windows_4702_scheduled_task_updated.yml"
+      }
+    },
+    {
+      "id": 4719,
+      "slug": "4719",
+      "label": "Event ID 4719",
+      "title": "System audit policy was changed",
+      "name": "Audit Policy Changed",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Defense Evasion",
+      "priority": "High",
+      "noise": "Low",
+      "attack": [
+        {
+          "id": "T1685.001",
+          "name": "Disable or Modify Tools: Disable or Modify Windows Event Log",
+          "tag": "attack.t1685.001",
+          "url": "https://attack.mitre.org/techniques/T1685/001/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4719",
+      "sigma": {
+        "id": "8c746f24-deef-4734-acf8-bfa3bb423153",
+        "title": "Audit Policy Success or Failure Auditing Removed",
+        "level": "high",
+        "file": "sigma/windows_4719_audit_policy_changed.yml"
+      }
+    },
+    {
+      "id": 4720,
+      "slug": "4720",
+      "label": "Event ID 4720",
+      "title": "A user account was created",
+      "name": "User Account Created",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Account Management",
+      "priority": "High",
+      "noise": "Low",
+      "attack": [
+        {
+          "id": "T1136.001",
+          "name": "Create Account: Local Account",
+          "tag": "attack.t1136.001",
+          "url": "https://attack.mitre.org/techniques/T1136/001/"
+        },
+        {
+          "id": "T1136.002",
+          "name": "Create Account: Domain Account",
+          "tag": "attack.t1136.002",
+          "url": "https://attack.mitre.org/techniques/T1136/002/"
+        },
+        {
+          "id": "T1564.002",
+          "name": "Hide Artifacts: Hidden Users",
+          "tag": "attack.t1564.002",
+          "url": "https://attack.mitre.org/techniques/T1564/002/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4720",
+      "sigma": {
+        "id": "d187bbc0-8ce7-455a-9985-4690b2952cd2",
+        "title": "User Account Created",
+        "level": "medium",
+        "file": "sigma/windows_4720_user_account_created.yml"
+      }
+    },
+    {
+      "id": 4722,
+      "slug": "4722",
+      "label": "Event ID 4722",
+      "title": "A user account was enabled",
+      "name": "User Account Enabled",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Account Management",
+      "priority": "Medium",
+      "noise": "Low",
+      "attack": [
+        {
+          "id": "T1098",
+          "name": "Account Manipulation",
+          "tag": "attack.t1098",
+          "url": "https://attack.mitre.org/techniques/T1098/"
+        },
+        {
+          "id": "T1078.002",
+          "name": "Valid Accounts: Domain Accounts",
+          "tag": "attack.t1078.002",
+          "url": "https://attack.mitre.org/techniques/T1078/002/"
+        },
+        {
+          "id": "T1078.003",
+          "name": "Valid Accounts: Local Accounts",
+          "tag": "attack.t1078.003",
+          "url": "https://attack.mitre.org/techniques/T1078/003/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4722",
+      "sigma": {
+        "id": "c372f234-ecae-4cf5-afeb-cfae1891c952",
+        "title": "User Account Enabled by a User",
+        "level": "low",
+        "file": "sigma/windows_4722_user_account_enabled.yml"
+      }
+    },
+    {
+      "id": 4723,
+      "slug": "4723",
+      "label": "Event ID 4723",
+      "title": "An attempt was made to change an account's password",
+      "name": "Password Change Attempt",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Account Management",
+      "priority": "Low",
+      "noise": "Medium",
+      "attack": [
+        {
+          "id": "T1098",
+          "name": "Account Manipulation",
+          "tag": "attack.t1098",
+          "url": "https://attack.mitre.org/techniques/T1098/"
+        },
+        {
+          "id": "T1531",
+          "name": "Account Access Removal",
+          "tag": "attack.t1531",
+          "url": "https://attack.mitre.org/techniques/T1531/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4723",
+      "sigma": {
+        "id": "73753143-c50b-4f43-a97b-248421357109",
+        "title": "Password Change Attempted for Another Account",
+        "level": "medium",
+        "file": "sigma/windows_4723_password_change_attempt.yml"
+      }
+    },
+    {
+      "id": 4724,
+      "slug": "4724",
+      "label": "Event ID 4724",
+      "title": "An attempt was made to reset an account's password",
+      "name": "Password Reset Attempt",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Account Management",
+      "priority": "High",
+      "noise": "Medium",
+      "attack": [
+        {
+          "id": "T1098",
+          "name": "Account Manipulation",
+          "tag": "attack.t1098",
+          "url": "https://attack.mitre.org/techniques/T1098/"
+        },
+        {
+          "id": "T1531",
+          "name": "Account Access Removal",
+          "tag": "attack.t1531",
+          "url": "https://attack.mitre.org/techniques/T1531/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4724",
+      "sigma": {
+        "id": "c028221b-e236-44b6-bfdc-81a0d5792a85",
+        "title": "Password Reset for an Admin, Service or krbtgt Account",
+        "level": "high",
+        "file": "sigma/windows_4724_password_reset_attempt.yml"
+      }
+    },
+    {
+      "id": 4725,
+      "slug": "4725",
+      "label": "Event ID 4725",
+      "title": "A user account was disabled",
+      "name": "User Account Disabled",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Account Management",
+      "priority": "Medium",
+      "noise": "Low",
+      "attack": [
+        {
+          "id": "T1531",
+          "name": "Account Access Removal",
+          "tag": "attack.t1531",
+          "url": "https://attack.mitre.org/techniques/T1531/"
+        },
+        {
+          "id": "T1098",
+          "name": "Account Manipulation",
+          "tag": "attack.t1098",
+          "url": "https://attack.mitre.org/techniques/T1098/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4725",
+      "sigma": {
+        "id": "4dc170cb-c074-4287-bce1-a90fe86e031e",
+        "title": "User Account Disabled",
+        "level": "low",
+        "file": "sigma/windows_4725_user_account_disabled.yml"
+      }
+    },
+    {
+      "id": 4726,
+      "slug": "4726",
+      "label": "Event ID 4726",
+      "title": "A user account was deleted",
+      "name": "User Account Deleted",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Account Management",
+      "priority": "High",
+      "noise": "Low",
+      "attack": [
+        {
+          "id": "T1531",
+          "name": "Account Access Removal",
+          "tag": "attack.t1531",
+          "url": "https://attack.mitre.org/techniques/T1531/"
+        },
+        {
+          "id": "T1070",
+          "name": "Indicator Removal",
+          "tag": "attack.t1070",
+          "url": "https://attack.mitre.org/techniques/T1070/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4726",
+      "sigma": {
+        "id": "ca35466b-829a-488a-91bd-7ac0aa52f238",
+        "title": "User Account Deleted",
+        "level": "low",
+        "file": "sigma/windows_4726_user_account_deleted.yml"
+      }
+    },
+    {
+      "id": 4728,
+      "slug": "4728",
+      "label": "Event ID 4728",
+      "title": "A member was added to a security-enabled global group",
+      "name": "Member Added to Global Group",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Privilege Escalation",
+      "priority": "Critical",
+      "noise": "Low",
+      "attack": [
+        {
+          "id": "T1098.007",
+          "name": "Account Manipulation: Additional Local or Domain Groups",
+          "tag": "attack.t1098.007",
+          "url": "https://attack.mitre.org/techniques/T1098/007/"
+        },
+        {
+          "id": "T1078.002",
+          "name": "Valid Accounts: Domain Accounts",
+          "tag": "attack.t1078.002",
+          "url": "https://attack.mitre.org/techniques/T1078/002/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4728",
+      "sigma": {
+        "id": "dbc7a8cb-e211-47ea-b7b8-8e8124718599",
+        "title": "Member Added to a Privileged Domain Group",
+        "level": "high",
+        "file": "sigma/windows_4728_member_added_to_global_group.yml"
+      }
+    },
+    {
+      "id": 4732,
+      "slug": "4732",
+      "label": "Event ID 4732",
+      "title": "A member was added to a security-enabled local group",
+      "name": "Member Added to Local Group",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Privilege Escalation",
+      "priority": "High",
+      "noise": "Low",
+      "attack": [
+        {
+          "id": "T1098.007",
+          "name": "Account Manipulation: Additional Local or Domain Groups",
+          "tag": "attack.t1098.007",
+          "url": "https://attack.mitre.org/techniques/T1098/007/"
+        },
+        {
+          "id": "T1078.003",
+          "name": "Valid Accounts: Local Accounts",
+          "tag": "attack.t1078.003",
+          "url": "https://attack.mitre.org/techniques/T1078/003/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4732",
+      "sigma": {
+        "id": "d73c645b-3fa1-4d6c-b9e9-c7c1a94ea58e",
+        "title": "Member Added to a Privileged Local or Builtin Group",
+        "level": "high",
+        "file": "sigma/windows_4732_member_added_to_local_group.yml"
+      }
+    },
+    {
+      "id": 4738,
+      "slug": "4738",
+      "label": "Event ID 4738",
+      "title": "A user account was changed",
+      "name": "User Account Changed",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Account Management",
+      "priority": "Medium",
+      "noise": "Medium",
+      "attack": [
+        {
+          "id": "T1098",
+          "name": "Account Manipulation",
+          "tag": "attack.t1098",
+          "url": "https://attack.mitre.org/techniques/T1098/"
+        },
+        {
+          "id": "T1558.004",
+          "name": "Steal or Forge Kerberos Tickets: AS-REP Roasting",
+          "tag": "attack.t1558.004",
+          "url": "https://attack.mitre.org/techniques/T1558/004/"
+        },
+        {
+          "id": "T1134.005",
+          "name": "Access Token Manipulation: SID-History Injection",
+          "tag": "attack.t1134.005",
+          "url": "https://attack.mitre.org/techniques/T1134/005/"
+        },
+        {
+          "id": "T1556.005",
+          "name": "Modify Authentication Process: Reversible Encryption",
+          "tag": "attack.t1556.005",
+          "url": "https://attack.mitre.org/techniques/T1556/005/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4738",
+      "sigma": {
+        "id": "7d7262c1-be9e-4d74-8044-48f6603b9ebd",
+        "title": "Kerberos Pre-Authentication Disabled or Reversible Encryption Enabled",
+        "level": "high",
+        "file": "sigma/windows_4738_user_account_changed.yml"
+      }
+    },
+    {
+      "id": 4740,
+      "slug": "4740",
+      "label": "Event ID 4740",
+      "title": "A user account was locked out",
+      "name": "Account Locked Out",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Account Management",
+      "priority": "Medium",
+      "noise": "Medium",
+      "attack": [
+        {
+          "id": "T1110.001",
+          "name": "Brute Force: Password Guessing",
+          "tag": "attack.t1110.001",
+          "url": "https://attack.mitre.org/techniques/T1110/001/"
+        },
+        {
+          "id": "T1110.003",
+          "name": "Brute Force: Password Spraying",
+          "tag": "attack.t1110.003",
+          "url": "https://attack.mitre.org/techniques/T1110/003/"
+        },
+        {
+          "id": "T1531",
+          "name": "Account Access Removal",
+          "tag": "attack.t1531",
+          "url": "https://attack.mitre.org/techniques/T1531/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4740",
+      "sigma": {
+        "id": "18579016-fd40-4f6c-9ef0-a8742d094f88",
+        "title": "User Account Locked Out",
+        "level": "low",
+        "file": "sigma/windows_4740_account_locked_out.yml"
+      }
+    },
+    {
+      "id": 4742,
+      "slug": "4742",
+      "label": "Event ID 4742",
+      "title": "A computer account was changed",
+      "name": "Computer Account Changed",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Persistence",
+      "priority": "High",
+      "noise": "High",
+      "attack": [
+        {
+          "id": "T1098",
+          "name": "Account Manipulation",
+          "tag": "attack.t1098",
+          "url": "https://attack.mitre.org/techniques/T1098/"
+        },
+        {
+          "id": "T1207",
+          "name": "Rogue Domain Controller",
+          "tag": "attack.t1207",
+          "url": "https://attack.mitre.org/techniques/T1207/"
+        },
+        {
+          "id": "T1558.003",
+          "name": "Steal or Forge Kerberos Tickets: Kerberoasting",
+          "tag": "attack.t1558.003",
+          "url": "https://attack.mitre.org/techniques/T1558/003/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4742",
+      "sigma": {
+        "id": "53641aca-bfd2-46e3-9668-6fcf3d356310",
+        "title": "Computer Account Changed Anonymously or by Another Account",
+        "level": "high",
+        "file": "sigma/windows_4742_computer_account_changed.yml"
+      }
+    },
+    {
+      "id": 4768,
+      "slug": "4768",
+      "label": "Event ID 4768",
+      "title": "A Kerberos authentication ticket (TGT) was requested",
+      "name": "Kerberos TGT Requested",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Kerberos",
+      "priority": "Medium",
+      "noise": "Very high",
+      "attack": [
+        {
+          "id": "T1558.004",
+          "name": "Steal or Forge Kerberos Tickets: AS-REP Roasting",
+          "tag": "attack.t1558.004",
+          "url": "https://attack.mitre.org/techniques/T1558/004/"
+        },
+        {
+          "id": "T1110.003",
+          "name": "Brute Force: Password Spraying",
+          "tag": "attack.t1110.003",
+          "url": "https://attack.mitre.org/techniques/T1110/003/"
+        },
+        {
+          "id": "T1649",
+          "name": "Steal or Forge Authentication Certificates",
+          "tag": "attack.t1649",
+          "url": "https://attack.mitre.org/techniques/T1649/"
+        },
+        {
+          "id": "T1087.002",
+          "name": "Account Discovery: Domain Account",
+          "tag": "attack.t1087.002",
+          "url": "https://attack.mitre.org/techniques/T1087/002/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4768",
+      "sigma": {
+        "id": "fa0f2fe9-c1b3-4545-af73-949b5ec92d16",
+        "title": "Kerberos TGT Issued Without Pre-Authentication (AS-REP Roasting)",
+        "level": "high",
+        "file": "sigma/windows_4768_kerberos_tgt_requested.yml"
+      }
+    },
+    {
+      "id": 4769,
+      "slug": "4769",
+      "label": "Event ID 4769",
+      "title": "A Kerberos service ticket was requested",
+      "name": "Kerberos Service Ticket Requested",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Kerberos",
+      "priority": "High",
+      "noise": "Very high",
+      "attack": [
+        {
+          "id": "T1558.003",
+          "name": "Steal or Forge Kerberos Tickets: Kerberoasting",
+          "tag": "attack.t1558.003",
+          "url": "https://attack.mitre.org/techniques/T1558/003/"
+        },
+        {
+          "id": "T1558.001",
+          "name": "Steal or Forge Kerberos Tickets: Golden Ticket",
+          "tag": "attack.t1558.001",
+          "url": "https://attack.mitre.org/techniques/T1558/001/"
+        },
+        {
+          "id": "T1550.003",
+          "name": "Use Alternate Authentication Material: Pass the Ticket",
+          "tag": "attack.t1550.003",
+          "url": "https://attack.mitre.org/techniques/T1550/003/"
+        },
+        {
+          "id": "T1018",
+          "name": "Remote System Discovery",
+          "tag": "attack.t1018",
+          "url": "https://attack.mitre.org/techniques/T1018/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4769",
+      "sigma": {
+        "id": "82b5d517-6050-42df-9607-ba045f0054fe",
+        "title": "Kerberos Service Ticket With RC4 Encryption for a User Service Account",
+        "level": "medium",
+        "file": "sigma/windows_4769_kerberos_service_ticket_requested.yml"
+      }
+    },
+    {
+      "id": 4770,
+      "slug": "4770",
+      "label": "Event ID 4770",
+      "title": "A Kerberos service ticket was renewed",
+      "name": "Kerberos Ticket Renewed",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Kerberos",
+      "priority": "Low",
+      "noise": "High",
+      "attack": [
+        {
+          "id": "T1550.003",
+          "name": "Use Alternate Authentication Material: Pass the Ticket",
+          "tag": "attack.t1550.003",
+          "url": "https://attack.mitre.org/techniques/T1550/003/"
+        },
+        {
+          "id": "T1558.001",
+          "name": "Steal or Forge Kerberos Tickets: Golden Ticket",
+          "tag": "attack.t1558.001",
+          "url": "https://attack.mitre.org/techniques/T1558/001/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4770",
+      "sigma": {
+        "id": "b2c13391-632a-46dd-b754-b032a0aa9017",
+        "title": "Kerberos Ticket Renewed for a User Account",
+        "level": "informational",
+        "file": "sigma/windows_4770_kerberos_ticket_renewed.yml"
+      }
+    },
+    {
+      "id": 4771,
+      "slug": "4771",
+      "label": "Event ID 4771",
+      "title": "Kerberos pre-authentication failed",
+      "name": "Kerberos Pre-Authentication Failed",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Kerberos",
+      "priority": "Medium",
+      "noise": "High",
+      "attack": [
+        {
+          "id": "T1110.003",
+          "name": "Brute Force: Password Spraying",
+          "tag": "attack.t1110.003",
+          "url": "https://attack.mitre.org/techniques/T1110/003/"
+        },
+        {
+          "id": "T1110.001",
+          "name": "Brute Force: Password Guessing",
+          "tag": "attack.t1110.001",
+          "url": "https://attack.mitre.org/techniques/T1110/001/"
+        },
+        {
+          "id": "T1110.004",
+          "name": "Brute Force: Credential Stuffing",
+          "tag": "attack.t1110.004",
+          "url": "https://attack.mitre.org/techniques/T1110/004/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4771",
+      "sigma": {
+        "id": "380c9c66-94c7-4fa8-b9dc-67806ae84f96",
+        "title": "Kerberos Pre-Authentication Failed With a Wrong Password",
+        "level": "low",
+        "file": "sigma/windows_4771_kerberos_pre_authentication_failed.yml"
+      }
+    },
+    {
+      "id": 4776,
+      "slug": "4776",
+      "label": "Event ID 4776",
+      "title": "The computer attempted to validate the credentials for an account",
+      "name": "NTLM Credential Validation",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Authentication",
+      "priority": "Medium",
+      "noise": "High",
+      "attack": [
+        {
+          "id": "T1110.003",
+          "name": "Brute Force: Password Spraying",
+          "tag": "attack.t1110.003",
+          "url": "https://attack.mitre.org/techniques/T1110/003/"
+        },
+        {
+          "id": "T1110.001",
+          "name": "Brute Force: Password Guessing",
+          "tag": "attack.t1110.001",
+          "url": "https://attack.mitre.org/techniques/T1110/001/"
+        },
+        {
+          "id": "T1550.002",
+          "name": "Use Alternate Authentication Material: Pass the Hash",
+          "tag": "attack.t1550.002",
+          "url": "https://attack.mitre.org/techniques/T1550/002/"
+        },
+        {
+          "id": "T1557.001",
+          "name": "Adversary-in-the-Middle: Name Resolution Poisoning and SMB Relay",
+          "tag": "attack.t1557.001",
+          "url": "https://attack.mitre.org/techniques/T1557/001/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4776",
+      "sigma": {
+        "id": "c0edb2be-ef0c-4765-90d0-bf766bb46e1d",
+        "title": "NTLM Credential Validation Failed",
+        "level": "low",
+        "file": "sigma/windows_4776_ntlm_credential_validation.yml"
+      }
+    },
+    {
+      "id": 4778,
+      "slug": "4778",
+      "label": "Event ID 4778",
+      "title": "A session was reconnected to a Window Station",
+      "name": "RDP Session Reconnected",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Lateral Movement",
+      "priority": "Medium",
+      "noise": "Low",
+      "attack": [
+        {
+          "id": "T1021.001",
+          "name": "Remote Services: Remote Desktop Protocol",
+          "tag": "attack.t1021.001",
+          "url": "https://attack.mitre.org/techniques/T1021/001/"
+        },
+        {
+          "id": "T1563.002",
+          "name": "Remote Service Session Hijacking: RDP Hijacking",
+          "tag": "attack.t1563.002",
+          "url": "https://attack.mitre.org/techniques/T1563/002/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4778",
+      "sigma": {
+        "id": "e8df2bcd-ae73-4761-a4b8-f2d07174f04f",
+        "title": "Remote Desktop Session Reconnected",
+        "level": "low",
+        "file": "sigma/windows_4778_rdp_session_reconnected.yml"
+      }
+    },
+    {
+      "id": 4946,
+      "slug": "4946",
+      "label": "Event ID 4946",
+      "title": "A change was made to the Windows Firewall exception list. A rule was added",
+      "name": "Firewall Rule Added",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Defense Evasion",
+      "priority": "Medium",
+      "noise": "Medium",
+      "attack": [
+        {
+          "id": "T1686.003",
+          "name": "Disable or Modify System Firewall: Windows Host Firewall",
+          "tag": "attack.t1686.003",
+          "url": "https://attack.mitre.org/techniques/T1686/003/"
+        },
+        {
+          "id": "T1021.001",
+          "name": "Remote Services: Remote Desktop Protocol",
+          "tag": "attack.t1021.001",
+          "url": "https://attack.mitre.org/techniques/T1021/001/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4946",
+      "sigma": {
+        "id": "a0155c68-0fd9-48e4-b244-1cc205a948c8",
+        "title": "Firewall Rule Added for Remote Access or a Port",
+        "level": "medium",
+        "file": "sigma/windows_4946_firewall_rule_added.yml"
+      }
+    },
+    {
+      "id": 4948,
+      "slug": "4948",
+      "label": "Event ID 4948",
+      "title": "A change was made to the Windows Firewall exception list. A rule was deleted",
+      "name": "Firewall Rule Deleted",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Defense Evasion",
+      "priority": "Medium",
+      "noise": "Medium",
+      "attack": [
+        {
+          "id": "T1686.003",
+          "name": "Disable or Modify System Firewall: Windows Host Firewall",
+          "tag": "attack.t1686.003",
+          "url": "https://attack.mitre.org/techniques/T1686/003/"
+        },
+        {
+          "id": "T1070",
+          "name": "Indicator Removal",
+          "tag": "attack.t1070",
+          "url": "https://attack.mitre.org/techniques/T1070/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/4948",
+      "sigma": {
+        "id": "b4589655-08a0-40c5-847c-07b4b04819a0",
+        "title": "Firewall Rule Deleted",
+        "level": "low",
+        "file": "sigma/windows_4948_firewall_rule_deleted.yml"
+      }
+    },
+    {
+      "id": 5025,
+      "slug": "5025",
+      "label": "Event ID 5025",
+      "title": "The Windows Firewall service was stopped",
+      "name": "Windows Firewall Stopped",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Defense Evasion",
+      "priority": "Critical",
+      "noise": "Rare",
+      "attack": [
+        {
+          "id": "T1686.003",
+          "name": "Disable or Modify System Firewall: Windows Host Firewall",
+          "tag": "attack.t1686.003",
+          "url": "https://attack.mitre.org/techniques/T1686/003/"
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
+          "tag": "attack.t1489",
+          "url": "https://attack.mitre.org/techniques/T1489/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/5025",
+      "sigma": {
+        "id": "6311ec7d-4778-4fd4-9385-655009e3fb70",
+        "title": "Windows Firewall Service Stopped",
+        "level": "high",
+        "file": "sigma/windows_5025_windows_firewall_stopped.yml"
+      }
+    },
+    {
+      "id": 5140,
+      "slug": "5140",
+      "label": "Event ID 5140",
+      "title": "A network share object was accessed",
+      "name": "Network Share Accessed",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Lateral Movement",
+      "priority": "Medium",
+      "noise": "High",
+      "attack": [
+        {
+          "id": "T1021.002",
+          "name": "Remote Services: SMB/Windows Admin Shares",
+          "tag": "attack.t1021.002",
+          "url": "https://attack.mitre.org/techniques/T1021/002/"
+        },
+        {
+          "id": "T1135",
+          "name": "Network Share Discovery",
+          "tag": "attack.t1135",
+          "url": "https://attack.mitre.org/techniques/T1135/"
+        },
+        {
+          "id": "T1570",
+          "name": "Lateral Tool Transfer",
+          "tag": "attack.t1570",
+          "url": "https://attack.mitre.org/techniques/T1570/"
+        },
+        {
+          "id": "T1039",
+          "name": "Data from Network Shared Drive",
+          "tag": "attack.t1039",
+          "url": "https://attack.mitre.org/techniques/T1039/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/5140",
+      "sigma": {
+        "id": "2fc7071f-4713-434e-82ee-4dfa6a613875",
+        "title": "Administrative Share Accessed",
+        "level": "low",
+        "file": "sigma/windows_5140_network_share_accessed.yml"
+      }
+    },
+    {
+      "id": 5145,
+      "slug": "5145",
+      "label": "Event ID 5145",
+      "title": "A network share object was checked to see whether client can be granted desired access",
+      "name": "Detailed File Share Access",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Lateral Movement",
+      "priority": "High",
+      "noise": "Very high",
+      "attack": [
+        {
+          "id": "T1021.002",
+          "name": "Remote Services: SMB/Windows Admin Shares",
+          "tag": "attack.t1021.002",
+          "url": "https://attack.mitre.org/techniques/T1021/002/"
+        },
+        {
+          "id": "T1570",
+          "name": "Lateral Tool Transfer",
+          "tag": "attack.t1570",
+          "url": "https://attack.mitre.org/techniques/T1570/"
+        },
+        {
+          "id": "T1003.002",
+          "name": "OS Credential Dumping: Security Account Manager",
+          "tag": "attack.t1003.002",
+          "url": "https://attack.mitre.org/techniques/T1003/002/"
+        },
+        {
+          "id": "T1039",
+          "name": "Data from Network Shared Drive",
+          "tag": "attack.t1039",
+          "url": "https://attack.mitre.org/techniques/T1039/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/5145",
+      "sigma": {
+        "id": "a7be718e-6ad1-4549-ae9c-2bd984d72128",
+        "title": "Executable Written to an Admin Share or Remote Execution Pipe Opened",
+        "level": "medium",
+        "file": "sigma/windows_5145_detailed_file_share_access.yml"
+      }
+    },
+    {
+      "id": 5156,
+      "slug": "5156",
+      "label": "Event ID 5156",
+      "title": "The Windows Filtering Platform has permitted a connection",
+      "name": "WFP Connection Permitted",
+      "source": "Security",
+      "channel": "Security",
+      "category": "Lateral Movement",
+      "priority": "Low",
+      "noise": "Very high",
+      "attack": [
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tag": "attack.t1071.001",
+          "url": "https://attack.mitre.org/techniques/T1071/001/"
+        },
+        {
+          "id": "T1021.001",
+          "name": "Remote Services: Remote Desktop Protocol",
+          "tag": "attack.t1021.001",
+          "url": "https://attack.mitre.org/techniques/T1021/001/"
+        },
+        {
+          "id": "T1571",
+          "name": "Non-Standard Port",
+          "tag": "attack.t1571",
+          "url": "https://attack.mitre.org/techniques/T1571/"
+        },
+        {
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "tag": "attack.t1046",
+          "url": "https://attack.mitre.org/techniques/T1046/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/5156",
+      "sigma": {
+        "id": "2e6ed118-9c08-46d7-8731-454c50a152c7",
+        "title": "Script Host or LOLBin Allowed to Reach a Public Address by the Windows Filtering Platform",
+        "level": "medium",
+        "file": "sigma/windows_5156_wfp_connection_permitted.yml"
+      }
+    },
+    {
+      "id": 7040,
+      "slug": "7040",
+      "label": "Event ID 7040",
+      "title": "The start type of a service was changed",
+      "name": "Service Start Type Changed",
+      "source": "System",
+      "channel": "System",
+      "category": "Defense Evasion",
+      "priority": "High",
+      "noise": "Medium",
+      "attack": [
+        {
+          "id": "T1685",
+          "name": "Disable or Modify Tools",
+          "tag": "attack.t1685",
+          "url": "https://attack.mitre.org/techniques/T1685/"
+        },
+        {
+          "id": "T1685.001",
+          "name": "Disable or Modify Tools: Disable or Modify Windows Event Log",
+          "tag": "attack.t1685.001",
+          "url": "https://attack.mitre.org/techniques/T1685/001/"
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
+          "tag": "attack.t1489",
+          "url": "https://attack.mitre.org/techniques/T1489/"
+        },
+        {
+          "id": "T1543.003",
+          "name": "Create or Modify System Process: Windows Service",
+          "tag": "attack.t1543.003",
+          "url": "https://attack.mitre.org/techniques/T1543/003/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/7040",
+      "sigma": {
+        "id": "4949c463-4417-446d-b747-d4cfac4c3a2a",
+        "title": "Start Type Changed for a Security or Recovery Service",
+        "level": "high",
+        "file": "sigma/windows_7040_service_start_type_changed.yml"
+      }
+    },
+    {
+      "id": 7045,
+      "slug": "7045",
+      "label": "Event ID 7045",
+      "title": "A service was installed in the system",
+      "name": "New Service Installed (System)",
+      "source": "System",
+      "channel": "System",
+      "category": "Persistence",
+      "priority": "High",
+      "noise": "Low",
+      "attack": [
+        {
+          "id": "T1543.003",
+          "name": "Create or Modify System Process: Windows Service",
+          "tag": "attack.t1543.003",
+          "url": "https://attack.mitre.org/techniques/T1543/003/"
+        },
+        {
+          "id": "T1569.002",
+          "name": "System Services: Service Execution",
+          "tag": "attack.t1569.002",
+          "url": "https://attack.mitre.org/techniques/T1569/002/"
+        },
+        {
+          "id": "T1021.002",
+          "name": "Remote Services: SMB/Windows Admin Shares",
+          "tag": "attack.t1021.002",
+          "url": "https://attack.mitre.org/techniques/T1021/002/"
+        },
+        {
+          "id": "T1685",
+          "name": "Disable or Modify Tools",
+          "tag": "attack.t1685",
+          "url": "https://attack.mitre.org/techniques/T1685/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/7045",
+      "sigma": {
+        "id": "7c019aca-1e47-4ba7-b00f-07ab31a7f18b",
+        "title": "Service Installed With a Shell, Admin Share, Temp Path or Random Name",
+        "level": "high",
+        "file": "sigma/windows_7045_new_service_installed_system.yml"
+      }
+    },
+    {
+      "id": 1,
+      "slug": "sysmon-1",
+      "label": "Sysmon Event ID 1",
+      "title": "Process creation",
+      "name": "Process Creation",
+      "source": "Sysmon",
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "category": "Process Execution",
+      "priority": "High",
+      "noise": "Very high",
+      "attack": [
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "tag": "attack.t1059.001",
+          "url": "https://attack.mitre.org/techniques/T1059/001/"
+        },
+        {
+          "id": "T1218.011",
+          "name": "System Binary Proxy Execution: Rundll32",
+          "tag": "attack.t1218.011",
+          "url": "https://attack.mitre.org/techniques/T1218/011/"
+        },
+        {
+          "id": "T1036.003",
+          "name": "Masquerading: Rename Legitimate Utilities",
+          "tag": "attack.t1036.003",
+          "url": "https://attack.mitre.org/techniques/T1036/003/"
+        },
+        {
+          "id": "T1055",
+          "name": "Process Injection",
+          "tag": "attack.t1055",
+          "url": "https://attack.mitre.org/techniques/T1055/"
+        },
+        {
+          "id": "T1047",
+          "name": "Windows Management Instrumentation",
+          "tag": "attack.t1047",
+          "url": "https://attack.mitre.org/techniques/T1047/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/sysmon-1",
+      "sigma": {
+        "id": "9989a678-5e89-4d35-99b8-2e3fb49eeb0e",
+        "title": "Renamed Windows Binary Executed",
+        "level": "high",
+        "file": "sigma/sysmon_1_process_creation.yml"
+      }
+    },
+    {
+      "id": 3,
+      "slug": "sysmon-3",
+      "label": "Sysmon Event ID 3",
+      "title": "Network connection detected",
+      "name": "Network Connection",
+      "source": "Sysmon",
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "category": "Lateral Movement",
+      "priority": "High",
+      "noise": "High",
+      "attack": [
+        {
+          "id": "T1071.001",
+          "name": "Application Layer Protocol: Web Protocols",
+          "tag": "attack.t1071.001",
+          "url": "https://attack.mitre.org/techniques/T1071/001/"
+        },
+        {
+          "id": "T1571",
+          "name": "Non-Standard Port",
+          "tag": "attack.t1571",
+          "url": "https://attack.mitre.org/techniques/T1571/"
+        },
+        {
+          "id": "T1021.006",
+          "name": "Remote Services: Windows Remote Management",
+          "tag": "attack.t1021.006",
+          "url": "https://attack.mitre.org/techniques/T1021/006/"
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tag": "attack.t1105",
+          "url": "https://attack.mitre.org/techniques/T1105/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/sysmon-3",
+      "sigma": {
+        "id": "e917abc5-73be-40ea-8ac1-a2bf2965bba7",
+        "title": "Script Host or LOLBin Network Connection to a Public Address",
+        "level": "medium",
+        "file": "sigma/sysmon_3_network_connection.yml"
+      }
+    },
+    {
+      "id": 7,
+      "slug": "sysmon-7",
+      "label": "Sysmon Event ID 7",
+      "title": "Image loaded",
+      "name": "Image Loaded",
+      "source": "Sysmon",
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "category": "Defense Evasion",
+      "priority": "Medium",
+      "noise": "Very high",
+      "attack": [
+        {
+          "id": "T1574.001",
+          "name": "Hijack Execution Flow: DLL",
+          "tag": "attack.t1574.001",
+          "url": "https://attack.mitre.org/techniques/T1574/001/"
+        },
+        {
+          "id": "T1055.001",
+          "name": "Process Injection: Dynamic-link Library Injection",
+          "tag": "attack.t1055.001",
+          "url": "https://attack.mitre.org/techniques/T1055/001/"
+        },
+        {
+          "id": "T1129",
+          "name": "Shared Modules",
+          "tag": "attack.t1129",
+          "url": "https://attack.mitre.org/techniques/T1129/"
+        },
+        {
+          "id": "T1003.001",
+          "name": "OS Credential Dumping: LSASS Memory",
+          "tag": "attack.t1003.001",
+          "url": "https://attack.mitre.org/techniques/T1003/001/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/sysmon-7",
+      "sigma": {
+        "id": "7f151f93-d0d7-480b-8447-4ddc07067ad2",
+        "title": "Unsigned Sideloading-Prone DLL Loaded From a User-Writable Folder",
+        "level": "medium",
+        "file": "sigma/sysmon_7_image_loaded.yml"
+      }
+    },
+    {
+      "id": 11,
+      "slug": "sysmon-11",
+      "label": "Sysmon Event ID 11",
+      "title": "FileCreate",
+      "name": "File Created",
+      "source": "Sysmon",
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "category": "Persistence",
+      "priority": "Medium",
+      "noise": "High",
+      "attack": [
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tag": "attack.t1105",
+          "url": "https://attack.mitre.org/techniques/T1105/"
+        },
+        {
+          "id": "T1547.001",
+          "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+          "tag": "attack.t1547.001",
+          "url": "https://attack.mitre.org/techniques/T1547/001/"
+        },
+        {
+          "id": "T1505.003",
+          "name": "Server Software Component: Web Shell",
+          "tag": "attack.t1505.003",
+          "url": "https://attack.mitre.org/techniques/T1505/003/"
+        },
+        {
+          "id": "T1003.001",
+          "name": "OS Credential Dumping: LSASS Memory",
+          "tag": "attack.t1003.001",
+          "url": "https://attack.mitre.org/techniques/T1003/001/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/sysmon-11",
+      "sigma": {
+        "id": "5da82722-ae93-4902-8845-0eb2bc9205be",
+        "title": "Web Shell, Startup Folder or Office-Dropped Executable File Created",
+        "level": "high",
+        "file": "sigma/sysmon_11_file_created.yml"
+      }
+    },
+    {
+      "id": 22,
+      "slug": "sysmon-22",
+      "label": "Sysmon Event ID 22",
+      "title": "DNSEvent (DNS query)",
+      "name": "DNS Query",
+      "source": "Sysmon",
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "category": "Process Execution",
+      "priority": "Medium",
+      "noise": "Very high",
+      "attack": [
+        {
+          "id": "T1071.004",
+          "name": "Application Layer Protocol: DNS",
+          "tag": "attack.t1071.004",
+          "url": "https://attack.mitre.org/techniques/T1071/004/"
+        },
+        {
+          "id": "T1568.002",
+          "name": "Dynamic Resolution: Domain Generation Algorithms",
+          "tag": "attack.t1568.002",
+          "url": "https://attack.mitre.org/techniques/T1568/002/"
+        },
+        {
+          "id": "T1572",
+          "name": "Protocol Tunneling",
+          "tag": "attack.t1572",
+          "url": "https://attack.mitre.org/techniques/T1572/"
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tag": "attack.t1105",
+          "url": "https://attack.mitre.org/techniques/T1105/"
+        }
+      ],
+      "url": "https://siembench.com/event-ids/sysmon-22",
+      "sigma": {
+        "id": "7ccbfa1b-bded-4142-94eb-15cb6c58530e",
+        "title": "DNS Query With a Very Long Label",
+        "level": "low",
+        "file": "sigma/sysmon_22_dns_query.yml"
+      }
+    }
+  ]
+}

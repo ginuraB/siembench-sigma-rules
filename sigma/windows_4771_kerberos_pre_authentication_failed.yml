@@ -1,0 +1,25 @@
+title: Kerberos Pre-Authentication Failed With a Wrong Password
+id: 380c9c66-94c7-4fa8-b9dc-67806ae84f96
+status: experimental
+description: Kerberos pre-authentication failed with 0x18 (KDC_ERR_PREAUTH_FAILED), a wrong password for an existing account. Many accounts from one source is Kerberos password spraying.
+references:
+    - 'https://siembench.com/event-ids/4771'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1110.003
+    - attack.t1110.001
+    - attack.t1110.004
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4771
+        Status: '0x18'
+    filter_machine:
+        TargetUserName|endswith: '$'
+    condition: selection and not filter_machine
+falsepositives:
+    - Typos and stale saved credentials. Alert per IpAddress on 10 or more distinct TargetUserName values in a day.
+level: low

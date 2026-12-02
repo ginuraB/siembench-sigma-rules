@@ -1,0 +1,28 @@
+title: Member Added to a Privileged Domain Group
+id: dbc7a8cb-e211-47ea-b7b8-8e8124718599
+status: experimental
+description: A member was added to Domain Admins (512), Schema Admins (518), Group Policy Creator Owners (520), Read-only Domain Controllers (521), Protected Users (525) or Key Admins (526).
+references:
+    - 'https://siembench.com/event-ids/4728'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1098.007
+    - attack.t1078.002
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4728
+        TargetSid|endswith:
+            - '-512'
+            - '-518'
+            - '-520'
+            - '-521'
+            - '-525'
+            - '-526'
+    condition: selection
+falsepositives:
+    - Planned changes by the identity team. Every addition should match a change record.
+level: high

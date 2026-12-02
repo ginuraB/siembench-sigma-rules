@@ -1,0 +1,22 @@
+title: Remote Desktop Session Reconnected
+id: e8df2bcd-ae73-4761-a4b8-f2d07174f04f
+status: experimental
+description: A Remote Desktop session was reconnected. The same account reconnecting from different client names in a day can be session hijacking or shared credentials.
+references:
+    - 'https://siembench.com/event-ids/4778'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1021.001
+    - attack.t1563.002
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4778
+        SessionName|startswith: RDP-Tcp
+    condition: selection
+falsepositives:
+    - Users moving between their own devices. Alert when one AccountName reconnects from more than one ClientName in a day.
+level: low

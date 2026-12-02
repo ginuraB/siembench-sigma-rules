@@ -1,0 +1,25 @@
+title: Scheduled Task Deleted Outside the Windows Task Folder
+id: 1b631365-2d50-4df8-a909-c53fe2d29bab
+status: experimental
+description: 'A scheduled task outside \Microsoft\Windows was deleted. Tasks created and deleted within minutes are a lateral movement pattern (atexec, SharpTask) and a clean-up step.'
+references:
+    - 'https://siembench.com/event-ids/4699'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1053.005
+    - attack.t1070
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4699
+    filter_windows:
+        TaskName|startswith: '\Microsoft\Windows\'
+    filter_machine:
+        SubjectUserName|endswith: '$'
+    condition: 'selection and not 1 of filter_*'
+falsepositives:
+    - Uninstallers and software updates. Correlate with Event ID 4698 for the same TaskName and alert when the task lived five minutes or less.
+level: low

@@ -1,0 +1,41 @@
+title: PowerShell Script Block With AMSI Bypass, Shellcode or Download Cradle
+id: ea5f99e5-4b3e-4a5a-a1f8-025a5ebd83e6
+status: experimental
+description: A script block contains an AMSI bypass, a credential tool, memory allocation for shellcode, an in-memory assembly load from Base64, or a download cradle that is executed directly.
+references:
+    - 'https://siembench.com/event-ids/4104'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1059.001
+    - attack.t1027.010
+    - attack.t1140
+    - attack.t1685
+logsource:
+    product: windows
+    service: powershell
+detection:
+    selection:
+        EventID: 4104
+    strong:
+        ScriptBlockText|contains:
+            - AmsiUtils
+            - amsiInitFailed
+            - Invoke-Mimikatz
+            - VirtualAlloc
+    download:
+        ScriptBlockText|contains:
+            - DownloadString
+            - DownloadData
+    execute:
+        ScriptBlockText|contains:
+            - Invoke-Expression
+            - IEX
+    base64:
+        ScriptBlockText|contains: FromBase64String
+    assembly:
+        ScriptBlockText|contains: Reflection.Assembly
+    condition: selection and (strong or (download and execute) or (base64 and assembly))
+falsepositives:
+    - Security tools and some installers that load assemblies from Base64. Long scripts are split over several events with the same ScriptBlockId, so a match in one part can need the others to understand.
+level: high

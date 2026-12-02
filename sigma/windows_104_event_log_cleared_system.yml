@@ -1,0 +1,21 @@
+title: Windows Event Log Cleared
+id: e527d413-8dbd-48ba-bb1e-2d6746226b13
+status: experimental
+description: An event log other than Security was cleared. Attackers clear System, PowerShell and Sysmon logs to remove evidence of service installs and scripts.
+references:
+    - 'https://siembench.com/event-ids/104'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1685.005
+logsource:
+    product: windows
+    service: system
+detection:
+    selection:
+        EventID: 104
+        Provider_Name: Microsoft-Windows-Eventlog
+    condition: selection
+falsepositives:
+    - Administrators clearing logs during troubleshooting or imaging. Several channels cleared within five minutes on one host is the strongest signal.
+level: high

@@ -1,0 +1,32 @@
+title: Service Installed With a Shell, Script or User-Writable Path
+id: 438538e3-0704-4a02-8149-cd94addefe3f
+status: experimental
+description: A service was installed whose binary runs a shell or PowerShell, points at the admin share or loopback, or lives in Temp, ProgramData or a user profile, as PsExec-style tools and Cobalt Strike do.
+references:
+    - 'https://siembench.com/event-ids/4697'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1543.003
+    - attack.t1569.002
+    - attack.t1685
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4697
+        ServiceFileName|contains:
+            - '%COMSPEC%'
+            - cmd /c
+            - cmd.exe /c
+            - powershell
+            - '127.0.0.1'
+            - 'ADMIN$'
+            - '\Temp\'
+            - '\ProgramData\'
+            - '\Users\'
+    condition: selection
+falsepositives:
+    - Software that installs services from ProgramData, such as some updaters. Allowlist by ServiceName and ServiceFileName.
+level: high

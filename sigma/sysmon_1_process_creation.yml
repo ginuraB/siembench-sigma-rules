@@ -1,0 +1,71 @@
+title: Renamed Windows Binary Executed
+id: 9989a678-5e89-4d35-99b8-2e3fb49eeb0e
+status: experimental
+description: 'A process ran whose OriginalFileName is rundll32, regsvr32, PowerShell, cmd, certutil, PsExec, WMIC, mshta or bitsadmin, but whose file name on disk is different: a renamed tool used to slip past name-based detections.'
+references:
+    - 'https://siembench.com/event-ids/sysmon-1'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1059.001
+    - attack.t1218.011
+    - attack.t1036.003
+    - attack.t1055
+    - attack.t1047
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 1
+    renamed_rundll32:
+        OriginalFileName: RUNDLL32.EXE
+    image_rundll32:
+        Image|endswith:
+            - '\rundll32.exe'
+    renamed_regsvr32:
+        OriginalFileName: REGSVR32.EXE
+    image_regsvr32:
+        Image|endswith:
+            - '\regsvr32.exe'
+    renamed_powershell:
+        OriginalFileName: PowerShell.EXE
+    image_powershell:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\powershell_ise.exe'
+    renamed_cmd:
+        OriginalFileName: Cmd.Exe
+    image_cmd:
+        Image|endswith:
+            - '\cmd.exe'
+    renamed_certutil:
+        OriginalFileName: CertUtil.exe
+    image_certutil:
+        Image|endswith:
+            - '\certutil.exe'
+    renamed_psexec:
+        OriginalFileName: psexec.c
+    image_psexec:
+        Image|endswith:
+            - '\PsExec.exe'
+            - '\PsExec64.exe'
+    renamed_wmic:
+        OriginalFileName: wmic.exe
+    image_wmic:
+        Image|endswith:
+            - '\WMIC.exe'
+    renamed_mshta:
+        OriginalFileName: MSHTA.EXE
+    image_mshta:
+        Image|endswith:
+            - '\mshta.exe'
+    renamed_bitsadmin:
+        OriginalFileName: bitsadmin.exe
+    image_bitsadmin:
+        Image|endswith:
+            - '\bitsadmin.exe'
+    condition: selection and ((renamed_rundll32 and not image_rundll32) or (renamed_regsvr32 and not image_regsvr32) or (renamed_powershell and not image_powershell) or (renamed_cmd and not image_cmd) or (renamed_certutil and not image_certutil) or (renamed_psexec and not image_psexec) or (renamed_wmic and not image_wmic) or (renamed_mshta and not image_mshta) or (renamed_bitsadmin and not image_bitsadmin))
+falsepositives:
+    - Portable software and some vendor tools that ship renamed copies of Windows binaries. Allowlist them by Hashes.
+level: high

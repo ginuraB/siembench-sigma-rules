@@ -1,0 +1,32 @@
+title: Debug or Act-As-OS Privilege Assigned to a User Account
+id: 8d962ae7-5a4b-4389-b858-f96f7275bf1d
+status: experimental
+description: A logon by a user account received SeDebugPrivilege or SeTcbPrivilege, which allow reading other processes and acting as the operating system.
+references:
+    - 'https://siembench.com/event-ids/4672'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1078.002
+    - attack.t1078.003
+    - attack.t1134.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4672
+        PrivilegeList|contains:
+            - SeDebugPrivilege
+            - SeTcbPrivilege
+    filter_machine:
+        SubjectUserName|endswith: '$'
+    filter_service:
+        SubjectUserName:
+            - SYSTEM
+            - LOCAL SERVICE
+            - NETWORK SERVICE
+    condition: 'selection and not 1 of filter_*'
+falsepositives:
+    - Every administrator logon. Allowlist the admin accounts you expect and alert on accounts seen for the first time, as the page queries do.
+level: medium

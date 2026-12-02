@@ -1,0 +1,42 @@
+title: Unsigned Sideloading-Prone DLL Loaded From a User-Writable Folder
+id: 7f151f93-d0d7-480b-8447-4ddc07067ad2
+status: experimental
+description: An unsigned DLL with the name of a system library often used for DLL sideloading (version, dbghelp, cryptbase, userenv and others) was loaded from a user profile, ProgramData, Temp or Public folder.
+references:
+    - 'https://siembench.com/event-ids/sysmon-7'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1574.001
+    - attack.t1055.001
+    - attack.t1129
+    - attack.t1003.001
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 7
+        Signed: 'false'
+        ImageLoaded|contains:
+            - '\Users\'
+            - '\ProgramData\'
+            - '\Temp\'
+            - '\Public\'
+        ImageLoaded|endswith:
+            - '\version.dll'
+            - '\dbghelp.dll'
+            - '\cryptbase.dll'
+            - '\userenv.dll'
+            - '\wtsapi32.dll'
+            - '\dwmapi.dll'
+            - '\uxtheme.dll'
+            - '\winmm.dll'
+            - '\propsys.dll'
+            - '\secur32.dll'
+            - '\wininet.dll'
+            - '\msimg32.dll'
+    condition: selection
+falsepositives:
+    - Portable applications that bundle these DLLs. Treat a hash seen on five or fewer hosts as the priority, as the page queries do.
+level: medium

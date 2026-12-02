@@ -1,0 +1,22 @@
+title: User Account Created
+id: d187bbc0-8ce7-455a-9985-4690b2952cd2
+status: experimental
+description: 'A user account was created. Account creation is rare enough to review, and local accounts on servers or names ending in $ that imitate computer accounts are the strongest signals.'
+references:
+    - 'https://siembench.com/event-ids/4720'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1136.001
+    - attack.t1136.002
+    - attack.t1564.002
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4720
+    condition: selection
+falsepositives:
+    - 'Joiner processes and provisioning tools. Filter their service accounts in SubjectUserName; local accounts (TargetDomainName equal to the host name) deserve review whatever the creator.'
+level: medium

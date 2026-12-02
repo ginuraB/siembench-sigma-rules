@@ -1,0 +1,40 @@
+title: Script Host or LOLBin Allowed to Reach a Public Address by the Windows Filtering Platform
+id: 2e6ed118-9c08-46d7-8731-454c50a152c7
+status: experimental
+description: The Windows Filtering Platform allowed an outbound connection from PowerShell, rundll32, regsvr32, mshta, MSBuild or a script host to an address outside private ranges, a common command-and-control or download pattern.
+references:
+    - 'https://siembench.com/event-ids/5156'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1071.001
+    - attack.t1021.001
+    - attack.t1571
+    - attack.t1046
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 5156
+        Direction: '%%14593'
+        Application|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\rundll32.exe'
+            - '\regsvr32.exe'
+            - '\mshta.exe'
+            - '\msbuild.exe'
+            - '\wscript.exe'
+            - '\cscript.exe'
+    filter_private:
+        DestAddress|cidr:
+            - '10.0.0.0/8'
+            - '172.16.0.0/12'
+            - '192.168.0.0/16'
+            - '127.0.0.0/8'
+            - '169.254.0.0/16'
+    condition: selection and not filter_private
+falsepositives:
+    - Admin scripts that download modules or updates. Allowlist known destinations. The page queries also flag one program connecting to ten or more internal hosts on 445, 3389 or 5985.
+level: medium

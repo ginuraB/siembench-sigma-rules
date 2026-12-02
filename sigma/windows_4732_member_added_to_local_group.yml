@@ -1,0 +1,27 @@
+title: Member Added to a Privileged Local or Builtin Group
+id: d73c645b-3fa1-4d6c-b9e9-c7c1a94ea58e
+status: experimental
+description: A member was added to Administrators, Remote Desktop Users, Backup Operators, Remote Management Users or Server Operators, each of which grants remote access or privilege.
+references:
+    - 'https://siembench.com/event-ids/4732'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1098.007
+    - attack.t1078.003
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4732
+        TargetSid:
+            - S-1-5-32-544
+            - S-1-5-32-555
+            - S-1-5-32-551
+            - S-1-5-32-580
+            - S-1-5-32-548
+    condition: selection
+falsepositives:
+    - Endpoint management and LAPS-style tooling, and setup of new servers. Allowlist the management accounts in SubjectUserName.
+level: high

@@ -1,0 +1,36 @@
+title: Start Type Changed for a Security or Recovery Service
+id: 4949c463-4417-446d-b747-d4cfac4c3a2a
+status: experimental
+description: The start type of Defender, Defender for Endpoint, the event log, the firewall, Security Center, Sysmon, Volume Shadow Copy or Windows Backup changed. Disabling them is a step before ransomware.
+references:
+    - 'https://siembench.com/event-ids/7040'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1685
+    - attack.t1685.001
+    - attack.t1489
+    - attack.t1543.003
+logsource:
+    product: windows
+    service: system
+detection:
+    selection:
+        EventID: 7040
+        Provider_Name: Service Control Manager
+        param4:
+            - WinDefend
+            - Sense
+            - WdNisSvc
+            - EventLog
+            - mpssvc
+            - VSS
+            - wscsvc
+            - Sysmon
+            - Sysmon64
+            - wbengine
+            - SDRSVC
+    condition: selection
+falsepositives:
+    - Backup software that toggles VSS and wbengine, and agent upgrades. A change to disabled (param3) for Defender or EventLog is rarely benign.
+level: high

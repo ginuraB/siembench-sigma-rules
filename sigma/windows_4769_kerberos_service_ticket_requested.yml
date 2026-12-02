@@ -1,0 +1,31 @@
+title: Kerberos Service Ticket With RC4 Encryption for a User Service Account
+id: 82b5d517-6050-42df-9607-ba045f0054fe
+status: experimental
+description: A successful service ticket request with RC4 encryption (0x17) for an SPN that is not krbtgt or a computer account, the ticket type Kerberoasting tools request because it is fastest to crack.
+references:
+    - 'https://siembench.com/event-ids/4769'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1558.003
+    - attack.t1558.001
+    - attack.t1550.003
+    - attack.t1018
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4769
+        Status: '0x0'
+        TicketEncryptionType: '0x17'
+    filter_krbtgt:
+        ServiceName: krbtgt
+    filter_computer_service:
+        ServiceName|endswith: '$'
+    filter_computer_requester:
+        TargetUserName|contains: '$@'
+    condition: 'selection and not 1 of filter_*'
+falsepositives:
+    - 'Old clients and service accounts without AES keys. Fix those and the rule becomes quiet; one account requesting five or more SPNs in ten minutes is the other pattern to alert on.'
+level: medium

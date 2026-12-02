@@ -1,0 +1,21 @@
+title: User-Initiated Logoff
+id: 29190237-467a-4bd2-81f6-e74f8c2231c2
+status: experimental
+description: A user logged off interactively. Paired with the preceding Event ID 4624 of type 2 or 10, it bounds an interactive or Remote Desktop session, which helps scope off-hours access.
+references:
+    - 'https://siembench.com/event-ids/4647'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1021.001
+    - attack.t1078
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4647
+    condition: selection
+falsepositives:
+    - 'Every normal logoff. Use it to measure sessions, not as an alert; the page queries flag sessions that end between 22:00 and 06:00.'
+level: informational

@@ -1,0 +1,36 @@
+title: Scheduled Task Updated to Run a Script Host or User-Writable Path
+id: bdc881a4-266a-4538-9604-9039fbee76b3
+status: experimental
+description: A user account changed a scheduled task so that it runs PowerShell, a script host, a LOLBin or a program from a user-writable folder, hijacking an existing task for persistence.
+references:
+    - 'https://siembench.com/event-ids/4702'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1053.005
+    - attack.t1036.005
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4702
+        TaskContentNew|contains:
+            - powershell
+            - pwsh
+            - mshta
+            - rundll32
+            - regsvr32
+            - wscript
+            - cscript
+            - '\Users\'
+            - '\Temp\'
+            - '\ProgramData\'
+    filter_machine:
+        SubjectUserName|endswith: '$'
+    filter_system:
+        SubjectUserName: SYSTEM
+    condition: 'selection and not 1 of filter_*'
+falsepositives:
+    - 'Administrators editing their own tasks. Changes to tasks under \Microsoft\Windows are rare and deserve review.'
+level: medium

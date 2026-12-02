@@ -1,0 +1,21 @@
+title: Windows Firewall Service Stopped
+id: 6311ec7d-4778-4fd4-9385-655009e3fb70
+status: experimental
+description: The Windows Defender Firewall service stopped. Outside a shutdown or reboot, this means someone turned the firewall off.
+references:
+    - 'https://siembench.com/event-ids/5025'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1686.003
+    - attack.t1489
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 5025
+    condition: selection
+falsepositives:
+    - Shutdowns and reboots. Suppress when System Event ID 1074 or 6006 is logged on the host within five minutes.
+level: high

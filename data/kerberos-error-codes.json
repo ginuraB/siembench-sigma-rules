@@ -1,0 +1,197 @@
+{
+  "source": "https://siembench.com/guides/kerberos-error-codes",
+  "generated": "2026-12-02",
+  "count": 14,
+  "items": [
+    {
+      "code": "0x6",
+      "decimal": 6,
+      "constant": "KDC_ERR_C_PRINCIPAL_UNKNOWN",
+      "aliases": [],
+      "meaning": "The client account was not found in the Kerberos database.",
+      "events": [
+        4768
+      ],
+      "group": "Credentials & names",
+      "passwordSignal": "Not applicable",
+      "url": "https://siembench.com/guides/kerberos-error-codes/0x6"
+    },
+    {
+      "code": "0x7",
+      "decimal": 7,
+      "constant": "KDC_ERR_S_PRINCIPAL_UNKNOWN",
+      "aliases": [],
+      "meaning": "The requested service principal name (SPN) was not found.",
+      "events": [
+        4769
+      ],
+      "group": "Configuration",
+      "passwordSignal": "Not applicable",
+      "url": "https://siembench.com/guides/kerberos-error-codes/0x7"
+    },
+    {
+      "code": "0xC",
+      "decimal": 12,
+      "constant": "KDC_ERR_POLICY",
+      "aliases": [],
+      "meaning": "KDC policy rejected the request.",
+      "events": [
+        4768,
+        4769
+      ],
+      "group": "Account state & policy",
+      "passwordSignal": "Not a reliable signal",
+      "url": "https://siembench.com/guides/kerberos-error-codes/0xc"
+    },
+    {
+      "code": "0xE",
+      "decimal": 14,
+      "constant": "KDC_ERR_ETYPE_NOSUPP",
+      "aliases": [
+        "KDC_ERR_ETYPE_NOTSUPP"
+      ],
+      "meaning": "The KDC does not support the requested encryption type.",
+      "events": [
+        4768,
+        4769
+      ],
+      "group": "Configuration",
+      "passwordSignal": "Not applicable",
+      "url": "https://siembench.com/guides/kerberos-error-codes/0xe"
+    },
+    {
+      "code": "0x12",
+      "decimal": 18,
+      "constant": "KDC_ERR_CLIENT_REVOKED",
+      "aliases": [],
+      "meaning": "The client's credentials have been revoked: the account is disabled, expired or locked out, or outside its logon hours.",
+      "events": [
+        4768,
+        4771
+      ],
+      "group": "Account state & policy",
+      "passwordSignal": "Not a reliable signal",
+      "url": "https://siembench.com/guides/kerberos-error-codes/0x12"
+    },
+    {
+      "code": "0x17",
+      "decimal": 23,
+      "constant": "KDC_ERR_KEY_EXPIRED",
+      "aliases": [],
+      "meaning": "The password has expired.",
+      "events": [
+        4768,
+        4771
+      ],
+      "group": "Account state & policy",
+      "passwordSignal": "Typically right",
+      "url": "https://siembench.com/guides/kerberos-error-codes/0x17"
+    },
+    {
+      "code": "0x18",
+      "decimal": 24,
+      "constant": "KDC_ERR_PREAUTH_FAILED",
+      "aliases": [],
+      "meaning": "Pre-authentication failed: the password was wrong.",
+      "events": [
+        4771
+      ],
+      "group": "Credentials & names",
+      "passwordSignal": "Wrong password",
+      "url": "https://siembench.com/guides/kerberos-error-codes/0x18"
+    },
+    {
+      "code": "0x19",
+      "decimal": 25,
+      "constant": "KDC_ERR_PREAUTH_REQUIRED",
+      "aliases": [],
+      "meaning": "Additional pre-authentication is required.",
+      "events": [],
+      "group": "Credentials & names",
+      "passwordSignal": "Not applicable",
+      "url": "https://siembench.com/guides/kerberos-error-codes/0x19"
+    },
+    {
+      "code": "0x1F",
+      "decimal": 31,
+      "constant": "KRB_AP_ERR_MODIFIED",
+      "aliases": [],
+      "meaning": "Integrity check on a decrypted field failed: the ticket was not encrypted with the key the receiver expected.",
+      "events": [
+        4769
+      ],
+      "group": "Tickets & time",
+      "passwordSignal": "Not applicable",
+      "url": "https://siembench.com/guides/kerberos-error-codes/0x1f"
+    },
+    {
+      "code": "0x20",
+      "decimal": 32,
+      "constant": "KRB_AP_ERR_TKT_EXPIRED",
+      "aliases": [],
+      "meaning": "The ticket has expired.",
+      "events": [
+        4769
+      ],
+      "group": "Tickets & time",
+      "passwordSignal": "Not applicable",
+      "url": "https://siembench.com/guides/kerberos-error-codes/0x20"
+    },
+    {
+      "code": "0x22",
+      "decimal": 34,
+      "constant": "KRB_AP_ERR_REPEAT",
+      "aliases": [],
+      "meaning": "The request is a replay of one already seen.",
+      "events": [
+        4769
+      ],
+      "group": "Tickets & time",
+      "passwordSignal": "Not applicable",
+      "url": "https://siembench.com/guides/kerberos-error-codes/0x22"
+    },
+    {
+      "code": "0x25",
+      "decimal": 37,
+      "constant": "KRB_AP_ERR_SKEW",
+      "aliases": [],
+      "meaning": "The clocks of the client and the domain controller are too far apart.",
+      "events": [
+        4768,
+        4769,
+        4771
+      ],
+      "group": "Tickets & time",
+      "passwordSignal": "Not applicable",
+      "url": "https://siembench.com/guides/kerberos-error-codes/0x25"
+    },
+    {
+      "code": "0x3C",
+      "decimal": 60,
+      "constant": "KRB_ERR_GENERIC",
+      "aliases": [],
+      "meaning": "Generic Kerberos error.",
+      "events": [
+        4768,
+        4769
+      ],
+      "group": "Configuration",
+      "passwordSignal": "Not applicable",
+      "url": "https://siembench.com/guides/kerberos-error-codes/0x3c"
+    },
+    {
+      "code": "0x44",
+      "decimal": 68,
+      "constant": "KDC_ERR_WRONG_REALM",
+      "aliases": [],
+      "meaning": "The request was sent to the wrong realm.",
+      "events": [
+        4768,
+        4769
+      ],
+      "group": "Configuration",
+      "passwordSignal": "Not applicable",
+      "url": "https://siembench.com/guides/kerberos-error-codes/0x44"
+    }
+  ]
+}

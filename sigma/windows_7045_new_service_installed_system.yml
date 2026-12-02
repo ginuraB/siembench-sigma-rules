@@ -1,0 +1,36 @@
+title: Service Installed With a Shell, Admin Share, Temp Path or Random Name
+id: 7c019aca-1e47-4ba7-b00f-07ab31a7f18b
+status: experimental
+description: A service was installed whose ImagePath runs a shell or PowerShell, uses the admin share or loopback, lives in Temp or a user profile, or is a short random name in the Windows folder, as PsExec, Impacket and Cobalt Strike produce.
+references:
+    - 'https://siembench.com/event-ids/7045'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1543.003
+    - attack.t1569.002
+    - attack.t1021.002
+    - attack.t1685
+logsource:
+    product: windows
+    service: system
+detection:
+    selection:
+        EventID: 7045
+        Provider_Name: Service Control Manager
+    suspicious_path:
+        ImagePath|contains:
+            - '%COMSPEC%'
+            - 'cmd /'
+            - 'cmd.exe /'
+            - powershell
+            - 'ADMIN$'
+            - '127.0.0.1'
+            - '\Temp\'
+            - '\Users\'
+    random_name:
+        ImagePath|re|i: '^(%systemroot%|C:\\Windows)\\[A-Za-z]{6,12}\.exe$'
+    condition: selection and (suspicious_path or random_name)
+falsepositives:
+    - 'Installers that run from Temp, and legitimate services with short names in C:\Windows. Allowlist by ServiceName after review.'
+level: high

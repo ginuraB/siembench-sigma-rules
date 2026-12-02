@@ -1,0 +1,21 @@
+title: User Account Disabled
+id: 4dc170cb-c074-4287-bce1-a90fe86e031e
+status: experimental
+description: A user account was disabled. Many accounts disabled by one actor in a short time can be an attacker locking defenders out before ransomware runs.
+references:
+    - 'https://siembench.com/event-ids/4725'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1531
+    - attack.t1098
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4725
+    condition: selection
+falsepositives:
+    - Leaver processes. Alert when one SubjectUserName disables five or more accounts in 30 minutes.
+level: low

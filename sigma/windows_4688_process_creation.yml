@@ -1,0 +1,45 @@
+title: Shell or LOLBin Started by an Office Application or Server Process
+id: c221882e-758c-4c4a-9349-df56af95df07
+status: experimental
+description: Word, Excel, PowerPoint, Outlook, IIS, SQL Server, Apache or Tomcat started a shell, script host or living-off-the-land binary, the pattern of malicious documents and web shells.
+references:
+    - 'https://siembench.com/event-ids/4688'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1059.001
+    - attack.t1059.003
+    - attack.t1218
+    - attack.t1047
+    - attack.t1204.002
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4688
+        ParentProcessName|endswith:
+            - '\winword.exe'
+            - '\excel.exe'
+            - '\powerpnt.exe'
+            - '\outlook.exe'
+            - '\w3wp.exe'
+            - '\sqlservr.exe'
+            - '\httpd.exe'
+            - '\tomcat.exe'
+            - '\tomcat9.exe'
+        NewProcessName|endswith:
+            - '\cmd.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\wscript.exe'
+            - '\cscript.exe'
+            - '\mshta.exe'
+            - '\rundll32.exe'
+            - '\regsvr32.exe'
+            - '\certutil.exe'
+            - '\bitsadmin.exe'
+    condition: selection
+falsepositives:
+    - Office add-ins and macros that call scripts by design, and web applications that run commands. Allowlist them by CommandLine.
+level: high

@@ -1,0 +1,24 @@
+title: DNS Query With a Very Long Label
+id: 7ccbfa1b-bded-4142-94eb-15cb6c58530e
+status: experimental
+description: A process queried a name with a label of 40 or more characters, typical of DNS tunneling and of data encoded into subdomains.
+references:
+    - 'https://siembench.com/event-ids/sysmon-22'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1071.004
+    - attack.t1568.002
+    - attack.t1572
+    - attack.t1105
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 22
+        QueryName|re: '[A-Za-z0-9-]{40,}\.'
+    condition: selection
+falsepositives:
+    - Antivirus cloud lookups, CDNs and telemetry that encode hashes in names. Allowlist those domains. The page queries also count 100 or more unique names or failed lookups an hour under one parent domain, which needs a threshold.
+level: low

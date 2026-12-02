@@ -1,0 +1,21 @@
+title: Firewall Rule Deleted
+id: b4589655-08a0-40c5-847c-07b4b04819a0
+status: experimental
+description: A Windows Firewall rule was deleted. A rule added and deleted within a day on the same host is an attacker cleaning up after opening a port.
+references:
+    - 'https://siembench.com/event-ids/4948'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1686.003
+    - attack.t1070
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4948
+    condition: selection
+falsepositives:
+    - Software uninstalls and Group Policy refreshes. Correlate with Event ID 4946 on RuleId and alert when the rule lived less than 24 hours.
+level: low

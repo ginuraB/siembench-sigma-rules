@@ -1,0 +1,24 @@
+title: Network Logoff by a User Account
+id: 84cd1c51-9e28-47b4-b328-8b0f1ada4b06
+status: experimental
+description: A network (type 3) session of a user account ended. Paired with Event ID 4624 on TargetLogonId, very short sessions across many hosts reveal automated lateral movement.
+references:
+    - 'https://siembench.com/event-ids/4634'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1021.002
+    - attack.t1078
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4634
+        LogonType: 3
+    filter_machine:
+        TargetUserName|endswith: '$'
+    condition: selection and not filter_machine
+falsepositives:
+    - 'Very common: file shares and Group Policy log off constantly. Use for correlation only, alerting on one account with sessions under five seconds on ten or more hosts.'
+level: informational

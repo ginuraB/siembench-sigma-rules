@@ -1,0 +1,25 @@
+title: LSASS Process Memory Read Through Object Access Auditing
+id: 6519b62f-2eec-4b22-8b06-4f088cb981b1
+status: experimental
+description: A process read the memory of lsass.exe (AccessMask 0x10), the access credential dumping tools need. Requires a SACL on lsass.exe.
+references:
+    - 'https://siembench.com/event-ids/4663'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1003.001
+    - attack.t1003.002
+    - attack.t1005
+    - attack.t1486
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4663
+        ObjectName|endswith: '\lsass.exe'
+        AccessMask: '0x10'
+    condition: selection
+falsepositives:
+    - Antivirus, EDR and some monitoring agents. Allowlist them by full ProcessName. The page queries also count 200 or more file changes a minute, the ransomware pattern, which needs a threshold.
+level: high

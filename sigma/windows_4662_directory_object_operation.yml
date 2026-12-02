@@ -1,0 +1,31 @@
+title: Directory Replication Rights Used by a Non-Computer Account (DCSync)
+id: ec030a96-e8ff-47d0-8939-0f194a471944
+status: experimental
+description: An account used the directory replication extended rights (DS-Replication-Get-Changes, Get-Changes-All or Get-Changes-In-Filtered-Set) on a domain object. Only domain controllers and a few sync accounts need them.
+references:
+    - 'https://siembench.com/event-ids/4662'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1003.006
+    - attack.t1207
+    - attack.t1087.002
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4662
+        AccessMask: '0x100'
+        Properties|contains:
+            - '1131f6aa-9c07-11d1-f79f-00c04fc2dcd2'
+            - '1131f6ad-9c07-11d1-f79f-00c04fc2dcd2'
+            - '89e95b76-444d-4c62-991a-0facbeda640c'
+    filter_machine:
+        SubjectUserName|endswith: '$'
+    filter_entra_connect:
+        SubjectUserName|startswith: MSOL_
+    condition: 'selection and not 1 of filter_*'
+falsepositives:
+    - Microsoft Entra Connect (MSOL_ accounts, excluded) and other directory synchronisation products. Add their service accounts to a filter.
+level: high

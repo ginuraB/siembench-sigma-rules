@@ -1,0 +1,22 @@
+title: User Account Locked Out
+id: 18579016-fd40-4f6c-9ef0-a8742d094f88
+status: experimental
+description: A user account was locked out. Several lockouts reported by the same caller computer in a short time point to password spraying or a misconfigured service.
+references:
+    - 'https://siembench.com/event-ids/4740'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1110.001
+    - attack.t1110.003
+    - attack.t1531
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4740
+    condition: selection
+falsepositives:
+    - Users with old passwords on phones and mapped drives. Alert when one caller computer (TargetDomainName) locks out three or more accounts in 15 minutes.
+level: low

@@ -1,0 +1,21 @@
+title: User Account Deleted
+id: ca35466b-829a-488a-91bd-7ac0aa52f238
+status: experimental
+description: A user account was deleted. Attackers delete the accounts they created to cover their tracks, so deletions within a day of the account being created deserve review.
+references:
+    - 'https://siembench.com/event-ids/4726'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1531
+    - attack.t1070
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4726
+    condition: selection
+falsepositives:
+    - Leaver processes. Correlate with Event ID 4720 for the same TargetSid and alert when the account lived 24 hours or less.
+level: low

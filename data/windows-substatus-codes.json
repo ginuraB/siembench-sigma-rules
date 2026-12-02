@@ -1,0 +1,111 @@
+{
+  "source": "https://siembench.com/guides/windows-substatus-codes",
+  "generated": "2026-12-02",
+  "count": 13,
+  "items": [
+    {
+      "code": "0xC0000064",
+      "constant": "STATUS_NO_SUCH_USER",
+      "meaning": "The user name does not exist.",
+      "field": "SubStatus",
+      "group": "Bad credentials",
+      "url": "https://siembench.com/guides/windows-substatus-codes/0xc0000064"
+    },
+    {
+      "code": "0xC000006A",
+      "constant": "STATUS_WRONG_PASSWORD",
+      "meaning": "The user name is correct but the password is wrong.",
+      "field": "SubStatus",
+      "group": "Bad credentials",
+      "url": "https://siembench.com/guides/windows-substatus-codes/0xc000006a"
+    },
+    {
+      "code": "0xC000006D",
+      "constant": "STATUS_LOGON_FAILURE",
+      "meaning": "Generic logon failure: bad user name or authentication information.",
+      "field": "Status",
+      "group": "Bad credentials",
+      "url": "https://siembench.com/guides/windows-substatus-codes/0xc000006d"
+    },
+    {
+      "code": "0xC000006E",
+      "constant": "STATUS_ACCOUNT_RESTRICTION",
+      "meaning": "An account restriction prevented the logon.",
+      "field": "Status or SubStatus",
+      "group": "Policy restriction",
+      "url": "https://siembench.com/guides/windows-substatus-codes/0xc000006e"
+    },
+    {
+      "code": "0xC000006F",
+      "constant": "STATUS_INVALID_LOGON_HOURS",
+      "meaning": "The account is not allowed to sign in at this time.",
+      "field": "SubStatus",
+      "group": "Policy restriction",
+      "url": "https://siembench.com/guides/windows-substatus-codes/0xc000006f"
+    },
+    {
+      "code": "0xC0000070",
+      "constant": "STATUS_INVALID_WORKSTATION",
+      "meaning": "The account is not allowed to sign in from this computer.",
+      "field": "SubStatus",
+      "group": "Policy restriction",
+      "url": "https://siembench.com/guides/windows-substatus-codes/0xc0000070"
+    },
+    {
+      "code": "0xC0000071",
+      "constant": "STATUS_PASSWORD_EXPIRED",
+      "meaning": "The password has expired.",
+      "field": "SubStatus",
+      "group": "Account state",
+      "url": "https://siembench.com/guides/windows-substatus-codes/0xc0000071"
+    },
+    {
+      "code": "0xC0000072",
+      "constant": "STATUS_ACCOUNT_DISABLED",
+      "meaning": "The account is disabled.",
+      "field": "SubStatus",
+      "group": "Account state",
+      "url": "https://siembench.com/guides/windows-substatus-codes/0xc0000072"
+    },
+    {
+      "code": "0xC0000133",
+      "constant": "STATUS_TIME_DIFFERENCE_AT_DC",
+      "meaning": "The clocks of the client and the domain controller are too far apart.",
+      "field": "Status",
+      "group": "Environment",
+      "url": "https://siembench.com/guides/windows-substatus-codes/0xc0000133"
+    },
+    {
+      "code": "0xC000015B",
+      "constant": "STATUS_LOGON_TYPE_NOT_GRANTED",
+      "meaning": "The user has not been granted this type of logon on this computer.",
+      "field": "Status",
+      "group": "Policy restriction",
+      "url": "https://siembench.com/guides/windows-substatus-codes/0xc000015b"
+    },
+    {
+      "code": "0xC0000193",
+      "constant": "STATUS_ACCOUNT_EXPIRED",
+      "meaning": "The account has expired.",
+      "field": "SubStatus",
+      "group": "Account state",
+      "url": "https://siembench.com/guides/windows-substatus-codes/0xc0000193"
+    },
+    {
+      "code": "0xC0000224",
+      "constant": "STATUS_PASSWORD_MUST_CHANGE",
+      "meaning": "The user must change the password before signing in.",
+      "field": "SubStatus",
+      "group": "Account state",
+      "url": "https://siembench.com/guides/windows-substatus-codes/0xc0000224"
+    },
+    {
+      "code": "0xC0000234",
+      "constant": "STATUS_ACCOUNT_LOCKED_OUT",
+      "meaning": "The account is locked out.",
+      "field": "Status",
+      "group": "Account state",
+      "url": "https://siembench.com/guides/windows-substatus-codes/0xc0000234"
+    }
+  ]
+}

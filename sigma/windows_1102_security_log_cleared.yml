@@ -1,0 +1,21 @@
+title: Security Event Log Cleared
+id: aa9d22dc-6d30-45e1-9066-fb1df8121a0e
+status: experimental
+description: The Security log was cleared. Legitimate clearing is rare on servers and almost never needed on workstations, and it removes the evidence of logons and process creation.
+references:
+    - 'https://siembench.com/event-ids/1102'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1685.005
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 1102
+        Provider_Name: Microsoft-Windows-Eventlog
+    condition: selection
+falsepositives:
+    - Lab and golden-image builds. Allowlist the build accounts in SubjectUserName rather than the hosts.
+level: high

@@ -1,0 +1,23 @@
+title: Kerberos Ticket Renewed for a User Account
+id: b2c13391-632a-46dd-b754-b032a0aa9017
+status: experimental
+description: A user account renewed a Kerberos ticket. Renewals from a source that never requested a TGT (Event ID 4768) can be a stolen or forged ticket in use.
+references:
+    - 'https://siembench.com/event-ids/4770'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1550.003
+    - attack.t1558.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4770
+    filter_computer:
+        TargetUserName|contains: '$@'
+    condition: selection and not filter_computer
+falsepositives:
+    - 'Every long-lived session renews tickets. Use for correlation: alert on user and IpAddress pairs with renewals and no 4768 in the previous seven days.'
+level: informational

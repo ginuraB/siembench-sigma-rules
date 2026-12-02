@@ -1,0 +1,44 @@
+title: Executable Written to an Admin Share or Remote Execution Pipe Opened
+id: a7be718e-6ad1-4549-ae9c-2bd984d72128
+status: experimental
+description: 'An executable, DLL, script or driver was accessed on ADMIN$ or C$, or a service control, task scheduler, registry or PsExec named pipe was opened on IPC$, the two halves of remote execution.'
+references:
+    - 'https://siembench.com/event-ids/5145'
+author: SIEMBench
+date: 2026-12-02
+tags:
+    - attack.t1021.002
+    - attack.t1570
+    - attack.t1003.002
+    - attack.t1039
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 5145
+    admin_share:
+        ShareName|endswith:
+            - '\ADMIN$'
+            - '\C$'
+    payload:
+        RelativeTargetName|endswith:
+            - '.exe'
+            - '.dll'
+            - '.bat'
+            - '.ps1'
+            - '.sys'
+    ipc:
+        ShareName|endswith: '\IPC$'
+    pipe:
+        RelativeTargetName|startswith:
+            - svcctl
+            - atsvc
+            - winreg
+            - efsrpc
+            - spoolss
+            - PSEXESVC
+    condition: selection and ((admin_share and payload) or (ipc and pipe))
+falsepositives:
+    - 'Management tools, print servers (spoolss) and remote registry use (winreg). Allowlist their sources; PSEXESVC and atsvc are rarely benign.'
+level: medium
